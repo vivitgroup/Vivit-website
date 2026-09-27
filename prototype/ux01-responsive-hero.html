@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>UX-01 Responsive Hero Prototype — Vivit Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── Design tokens (matches production :root exactly) ── */
+    :root {
+      --red:   #B3312B;
+      --red2:  #E0574F;
+      --navy:  #2D4E8F;
+      --mus:   #E3A93B;
+      --ink:   #1E1D1B;
+      --bg:    #141312;
+      --cream: #EDE5D3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Cairo, sans-serif;
+    }
+
+    /* ══════════════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════════════ */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══════════════════════════════════════════
+       DECORATIVE LAYER — visual only, aria-hidden
+    ══════════════════════════════════════════ */
+
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Stacked stripes — top-left corner.
+       gap:0 on container, spacing via margin-bottom per stripe (matches production). */
+    .stripes {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stripe {
+      display: block;
+      height:        clamp(16px, 3.02vw, 58px);
+      border-radius: clamp(12px, 2.08vw, 40px);
+      margin-bottom: clamp( 8px, 1.35vw, 26px);
+    }
+
+    .s1 { width: clamp(100px, 39.6vw, 760px); background: var(--red); }
+    .s2 { width: clamp( 80px, 33.9vw, 650px); background: var(--mus); }
+    .s3 { width: clamp( 55px, 28.1vw, 540px); background: var(--cream); }
+    .s4 { width: clamp( 40px, 22.4vw, 430px); background: var(--navy); }
+    .s5 { width: clamp( 20px, 16.7vw, 320px); background: #fff; }
+
+    /* Large red circle — overflows bottom-left */
+    .c-red {
+      position: absolute;
+      width:  clamp(160px, 42.7vw, 820px);
+      height: clamp(160px, 42.7vw, 820px);
+      background: var(--red);
+      border-radius: 50%;
+      left:   calc(-1 * clamp(50px,  13.5vw, 260px));
+      bottom: calc(-1 * clamp(80px,  21.9vw, 420px));
+    }
+
+    /* Mustard half-ellipse — sits on bottom edge */
+    .c-mus {
+      position: absolute;
+      width:  clamp( 80px, 19.8vw, 380px);
+      height: clamp( 40px,  9.9vw, 190px);
+      background: var(--mus);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      left:   clamp(100px, 24.5vw, 470px);
+      bottom: 0;
+    }
+
+    /* Navy circle */
+    .c-navy {
+      position: absolute;
+      width:  clamp(40px,  9.9vw, 190px);
+      height: clamp(40px,  9.9vw, 190px);
+      background: var(--navy);
+      border-radius: 50%;
+      left:   clamp(125px, 30.7vw, 590px);
+      bottom: clamp( 55px, 13.5vw, 260px);
+    }
+
+    /* Small white dot */
+    .c-dot {
+      position: absolute;
+      width:  clamp(14px,  2.8vw,  54px);
+      height: clamp(14px,  2.8vw,  54px);
+      background: #fff;
+      border-radius: 50%;
+      left:   clamp(175px, 42.7vw, 820px);
+      bottom: clamp(100px, 26.0vw, 500px);
+    }
+
+    /* Reduce decoration density on very small screens */
+    @media (max-width: 430px) {
+      .c-mus, .c-navy, .c-dot { display: none; }
+      .s4, .s5 { display: none; }
+    }
+
+    /* ══════════════════════════════════════════
+       CONTENT LAYER
+    ══════════════════════════════════════════ */
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      /* Base (mobile): symmetric padding */
+      padding-top:    clamp(24px, 4.17vw, 80px);
+      padding-bottom: clamp(24px, 4.17vw, 80px);
+      padding-right:  clamp(20px, 5.73vw, 110px);
+      padding-left:   clamp(20px, 5.73vw, 110px);
+    }
+
+    /*
+      Push content to the physical right at wider viewports.
+      Decorations occupy the left zone in all 10 language variants —
+      physical left, not logical — so we use padding-left (physical).
+      Percentages derived from original: content at right:110px width:960px
+      at 1920px → decor zone is ~44% of viewport width.
+    */
+    @media (min-width: 768px) {
+      .hero-content { padding-left: 30%; }
+    }
+    @media (min-width: 1024px) {
+      .hero-content { padding-left: 40%; }
+    }
+    @media (min-width: 1440px) {
+      .hero-content { padding-left: 44%; }
+    }
+
+    /* ── Logo ── */
+    .hero-logo {
+      display: block;
+      height: clamp(50px, calc(6.47vw + 26px), 150px);
+      width: auto;
+      filter: brightness(0) invert(1);
+      margin-bottom: clamp(24px, 4.17vw, 80px);
+      /* RTL flex-column: flex-start = physical right (cross-start in RTL) */
+      align-self: flex-start;
+    }
+
+    /* LTR: keep logo on physical right to match production layout */
+    [dir="ltr"] .hero-logo {
+      align-self: flex-end;
+    }
+
+    /* ── Eyebrow ── */
+    .eyebrow {
+      font-family: Montserrat, sans-serif;
+      font-weight: 800;
+      font-size: clamp(11px, calc(0.52vw + 10px), 20px);
+      letter-spacing: .34em;
+      color: var(--mus);
+      direction: ltr;      /* Latin tracking, always LTR internally */
+      text-align: right;   /* right-anchored within content block */
+      margin-bottom: clamp(12px, 1.35vw, 26px);
+      white-space: nowrap;
+    }
+
+    /* ── Main headline ── */
+    h1.headline {
+      font-family: Cairo, sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, calc(8.03vw + 18px), 172px);
+      line-height: 1.02;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: clamp(14px, 1.77vw, 34px);
+    }
+
+    .rl { color: var(--red2); }
+
+    /* ── Subheading ── */
+    p.sub {
+      font-family: Cairo, sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, calc(1.94vw + 15px), 52px);
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .pill {
+      background: var(--mus);
+      color: var(--ink);
+      padding: 0 clamp(8px, 0.94vw, 18px);
+      border-radius: clamp(6px, 0.63vw, 12px);
+    }
+
+    /* ── Stats bar ── */
+    .stats {
+      margin-top: auto;   /* pushed to bottom of the flex column */
+      padding-top: clamp(12px, 1.25vw, 24px);
+      border-top: 2px solid rgba(255,255,255,.3);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2.08vw, 40px);
+      color: #fff;
+    }
+
+    /* Collapse to 2-col on very small screens */
+    @media (max-width: 429px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stats .stat:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .stat-label {
+      font-family: Cairo, sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, calc(0.52vw + 10px), 20px);
+      opacity: .6;
+    }
+
+    /* "VIVIT-MARKETING" — Latin, direction:ltr, right-anchored */
+    .stat-val-latin {
+      font-family: Montserrat, sans-serif;
+      font-weight: 900;
+      font-size: clamp(14px, calc(0.78vw + 11px), 26px);
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Arabic stat values */
+    .stat-val-ar {
+      font-family: Cairo, sans-serif;
+      font-weight: 800;
+      font-size: clamp(14px, calc(0.78vw + 11px), 26px);
+    }
+
+    .en { font-weight: 900; }
+    .m  { color: var(--mus); }
+
+    /* ══════════════════════════════════════════
+       REDUCED MOTION
+    ══════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration:  0.001ms !important;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       DEV TOOLBAR — REMOVE BEFORE PRODUCTION
+    ══════════════════════════════════════════ */
+    .dev-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,.92);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 9999;
+      border-top: 1px solid #444;
+      direction: ltr;
+    }
+    .dev-badge {
+      background: #c00;
+      color: #fff;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: .06em;
+      flex-shrink: 0;
+    }
+    .dev-val { color: var(--mus); font-weight: 700; }
+    .dev-btn {
+      background: var(--mus);
+      color: var(--ink);
+      border: none;
+      padding: 5px 14px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+      margin-left: auto;
+    }
+    .dev-btn:hover  { opacity: .85; }
+    .dev-btn:focus-visible {
+      outline: 2px solid var(--mus);
+      outline-offset: 2px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  UX-01 RESPONSIVE HERO PROTOTYPE                         ║
+  ║  Branch: uiux/ux01-responsive-hero                       ║
+  ║  File:   prototype/ux01-responsive-hero.html             ║
+  ║  Logo:   ../public/assets/a65.webp                       ║
+  ║                                                          ║
+  ║  ⚠  PROTOTYPE ONLY — DO NOT INTEGRATE AS-IS             ║
+  ║     Remove dev toolbar and this comment block            ║
+  ║     before merging into the build pipeline.              ║
+  ║                                                          ║
+  ║  NOTE: Stored in project root /prototype/ (not /public/) ║
+  ║  because build-i18n.mjs wipes /public/ on every run.    ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+
+<section class="hero" id="ux01-hero">
+
+  <!-- Decorative background — not interactive, not announced to AT -->
+  <div class="hero-deco" aria-hidden="true">
+
+    <div class="stripes">
+      <i class="stripe s1"></i>
+      <i class="stripe s2"></i>
+      <i class="stripe s3"></i>
+      <i class="stripe s4"></i>
+      <i class="stripe s5"></i>
+    </div>
+
+    <div class="c-red"></div>
+    <div class="c-mus"></div>
+    <div class="c-navy"></div>
+    <div class="c-dot"></div>
+
+  </div>
+
+  <!-- Primary content -->
+  <div class="hero-content">
+
+    <!-- Logo path: ../public/assets/a65.webp (one level up from /prototype/) -->
+    <img
+      src="../public/assets/a65.webp"
+      class="hero-logo"
+      alt="Vivit Group"
+      width="300"
+      height="150"
+      decoding="async"
+    >
+
+    <!-- Eyebrow: Latin letterforms, LTR internally, right-anchored -->
+    <div class="eyebrow" aria-hidden="true">COMPANY PROFILE · 2026</div>
+
+    <!-- Main headline (Arabic) -->
+    <h1 class="headline">
+      كل براند<br>عنده <span class="rl">حكاية.</span>
+    </h1>
+
+    <!-- Subheading (Arabic) -->
+    <p class="sub">
+      إحنا اللي بنوصّلها <span class="pill">للعالم.</span>
+    </p>
+
+    <!-- Stats bar — margin-top:auto pushes it to the visual bottom -->
+    <div class="stats" role="list">
+
+      <div class="stat" role="listitem">
+        <div class="stat-label">مين</div>
+        <div class="stat-val-latin">VIVIT-<span class="m">MARKETING</span></div>
+      </div>
+
+      <div class="stat" role="listitem">
+        <div class="stat-label">بنعمل إيه</div>
+        <div class="stat-val-ar">ماركتينج <span class="en">E2E</span> + تك هاوس</div>
+      </div>
+
+      <div class="stat" role="listitem">
+        <div class="stat-label">فين</div>
+        <div class="stat-val-ar">مصر والشرق الأوسط</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     DEV TOOLBAR — REMOVE BEFORE PRODUCTION
+     ══════════════════════════════════════════ -->
+<div class="dev-bar" role="toolbar" aria-label="Prototype dev tools">
+  <span class="dev-badge">DEV ONLY</span>
+  <span>Viewport:&nbsp;<span class="dev-val" id="js-vp">—</span></span>
+  <span>Breakpoint:&nbsp;<span class="dev-val" id="js-bp">—</span></span>
+  <span>Direction:&nbsp;<span class="dev-val" id="js-dir">rtl</span></span>
+  <button class="dev-btn" id="js-dir-btn">Switch to LTR</button>
+</div>
+
+<script>
+/* Dev toolbar — remove before production */
+(function () {
+  var BPS = [
+    [1920, '≥ 1920px'],
+    [1440, '≥ 1440px'],
+    [1024, '≥ 1024px'],
+    [768,  '≥ 768px'],
+    [430,  '≥ 430px'],
+    [390,  '≥ 390px'],
+    [375,  '≥ 375px'],
+    [0,    '< 375px']
+  ];
+
+  var vpEl  = document.getElementById('js-vp');
+  var bpEl  = document.getElementById('js-bp');
+  var dirEl = document.getElementById('js-dir');
+  var btn   = document.getElementById('js-dir-btn');
+
+  function refresh() {
+    var w = window.innerWidth;
+    vpEl.textContent = w + 'px';
+    for (var i = 0; i < BPS.length; i++) {
+      if (w >= BPS[i][0]) { bpEl.textContent = BPS[i][1]; break; }
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    var html = document.documentElement;
+    if (html.dir === 'rtl') {
+      html.dir  = 'ltr';
+      html.lang = 'en';
+      btn.textContent   = 'Switch to RTL';
+      dirEl.textContent = 'ltr';
+    } else {
+      html.dir  = 'rtl';
+      html.lang = 'ar';
+      btn.textContent   = 'Switch to LTR';
+      dirEl.textContent = 'rtl';
+    }
+  });
+
+  refresh();
+  window.addEventListener('resize', refresh, { passive: true });
+}());
+</script>
+
+</body>
+</html>

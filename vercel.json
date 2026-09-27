@@ -1,5 +1,5 @@
 {
-  "buildCommand":"npm run build",
+  "buildCommand":"npm run build && node -e \"const fs=require('fs');let h=fs.readFileSync('prototype/ux01-responsive-hero.html','utf8');h=h.replace(/\\.\\.\\/public\\/assets\\//g,'assets/');fs.writeFileSync('public/ux01-responsive-hero.html',h);\"",
   "outputDirectory":"public",
   "headers":[
     {
