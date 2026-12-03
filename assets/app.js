@@ -50,5 +50,5 @@
     var v=e.target;
     if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(function(){})}else v.pause();
   })},{threshold:.2});
-  if(!reduce)$$('.rl video').forEach(function(v){vio.observe(v)});
+  if(!reduce)$$('video[data-src]').forEach(function(v){vio.observe(v)});
 })();
