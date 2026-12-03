@@ -14,7 +14,7 @@
   setLang(lang);
 
   /* hero line reveal */
-  requestAnimationFrame(function(){requestAnimationFrame(function(){$('#hero').classList.add('go')})});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var hh=$('#hero');if(hh)hh.classList.add('go')})});
 
   /* reveals */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -41,14 +41,31 @@
   w.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 
 
-  /* elevator */
-  var lf=$('#lift'),pin=lf&&$('.pin',lf),fl=$('#fl');
-  function lift(){if(!lf)return;var r=lf.getBoundingClientRect(),t=r.height-w.innerHeight,p=Math.min(Math.max(-r.top/t,0),1);var e=Math.min(Math.max((p-.15)/.6,0),1);pin.style.setProperty('--p',reduce?1:e.toFixed(3));if(fl)fl.textContent=e>.5?'HOSPITALITY':'TECH';}
-  w.addEventListener('scroll',lift,{passive:true});lift();
 
 
   /* contact form -> WhatsApp */
   var cf=$('#cf');if(cf)cf.addEventListener('submit',function(e){e.preventDefault();var f=cf.elements,t='VIVIT — '+f.n.value+(f.c.value?' ('+f.c.value+')':'')+'\n'+f.s.value+'\n'+f.m.value;w.open('https://wa.me/201156802222?text='+encodeURIComponent(t),'_blank','noopener')});
+
+
+  /* scroll-scrubbed scenes */
+  var scenes=$$('.scene').map(function(sc){var v=$('video[data-scrub]',sc);return {sc:sc,v:v,cur:0,tgt:0,dur:0,vend:sc.id==='lift'?0.58:0.92,loaded:false,pend:0}});
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){scenes.forEach(function(s){if(s.sc===e.target&&e.isIntersecting&&!s.loaded){s.loaded=true;s.v.src=s.v.dataset.scrub;s.v.addEventListener('loadedmetadata',function(){s.dur=s.v.duration||0});s.v.addEventListener('loadeddata',function(){var pr=s.v.play();if(pr&&pr.then)pr.then(function(){s.v.pause();s.v.currentTime=0.001}).catch(function(){})});s.v.load()}})})},{rootMargin:'120% 0px'});
+  scenes.forEach(function(s){sio.observe(s.sc)});
+  function tickScenes(){
+    scenes.forEach(function(s){
+      var r=s.sc.getBoundingClientRect(),vh=w.innerHeight,t=r.height-vh,p=Math.min(Math.max(-r.top/t,0),1);
+      if(r.bottom<-50||r.top>vh+50)return;
+      if(!s.dur&&s.v.duration)s.dur=s.v.duration;
+      s.tgt=reduce?s.dur:Math.min(p/s.vend,1)*s.dur;
+      s.cur+=(s.tgt-s.cur)*0.28;
+      if(s.dur&&Math.abs(s.v.currentTime-s.cur)>0.025){try{s.v.currentTime=s.cur}catch(e){}}
+      var caps=$$('.cap',s.sc),act=-1;caps.forEach(function(c,i){if(p>=parseFloat(c.dataset.at))act=i});caps.forEach(function(c,i){c.classList.toggle('on',i===act)});
+      var k=$('.kpi',s.sc);if(k)k.classList.toggle('on',p>=parseFloat(k.dataset.at));
+      var fp=$('.fp',s.sc);if(fp){var on=p>=0.62;fp.classList.toggle('on',on);s.sc.classList.toggle('fpon',on)}
+    });
+    requestAnimationFrame(tickScenes);
+  }
+  if(scenes.length)requestAnimationFrame(tickScenes);
 
   /* menu */
   var sh=$('#sheet');
@@ -58,7 +75,7 @@
   /* reels: lazy load, play only when visible */
   var vio=new IntersectionObserver(function(es){es.forEach(function(e){
     var v=e.target;
-    if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(function(){})}else v.pause();
+    if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src;if(v.dataset.t){v.addEventListener('loadedmetadata',function(){try{v.currentTime=parseFloat(v.dataset.t)}catch(e){}},{once:true})}}v.play().catch(function(){})}else v.pause();
   })},{threshold:.2});
   if(!reduce)$$('video[data-src]').forEach(function(v){vio.observe(v)});
 })();
