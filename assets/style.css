@@ -222,3 +222,14 @@ html[lang=ar] .seo h1{line-height:1.15;letter-spacing:0;text-transform:none}
 .seo-rel{display:flex;flex-wrap:wrap;gap:10px}.seo-rel h2{width:100%}
 .seo-rel a{border:3px solid var(--ink);padding:8px 14px;font-weight:800;font-size:14px;background:#fff8ec}
 .seo-rel a:hover{background:var(--red);color:var(--cream)}
+
+.pfh{font-size:clamp(24px,3.4vw,44px);margin:clamp(40px,6vw,72px) 0 20px;color:var(--sky)}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pf{border:3px solid var(--cream);padding:20px;display:flex;flex-direction:column;gap:6px;background:#1d1a17}
+.pf h3{font-size:24px;line-height:1.1;color:var(--cream)}
+.pf>span{font-weight:600;font-size:14px;opacity:.8;margin-bottom:12px}
+.pf>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pf .btn.sm{display:inline-flex;background:var(--sky);color:var(--ink);border-color:var(--sky)}
+.pf .btn.sm.ol2{background:transparent;color:var(--cream);border-color:var(--cream)}
+a.cl{display:block;transition:transform .25s}a.cl:hover{transform:translateY(-6px)}
+@media(max-width:860px){.pfg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pfg{grid-template-columns:1fr}}
