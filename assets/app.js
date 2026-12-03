@@ -40,6 +40,12 @@
   }
   w.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 
+
+  /* elevator */
+  var lf=$('#lift'),pin=lf&&$('.pin',lf),fl=$('#fl');
+  function lift(){if(!lf)return;var r=lf.getBoundingClientRect(),t=r.height-w.innerHeight,p=Math.min(Math.max(-r.top/t,0),1);var e=Math.min(Math.max((p-.15)/.6,0),1);pin.style.setProperty('--p',reduce?1:e.toFixed(3));if(fl)fl.textContent=e>.5?'HOSPITALITY':'TECH';}
+  w.addEventListener('scroll',lift,{passive:true});lift();
+
   /* menu */
   var sh=$('#sheet');
   $('#burger').addEventListener('click',function(){sh.classList.toggle('open')});
