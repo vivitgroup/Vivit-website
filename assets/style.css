@@ -341,3 +341,31 @@ em{font-style:normal;color:var(--red)}
 .np,.flip,.flip span{direction:ltr}
 .lamp.l1{inset-inline-start:auto;left:12%}.lamp.l2{inset-inline-end:auto;right:12%}
 .stage{direction:ltr}
+
+/* generated imagery integration */
+.heroart{position:absolute;z-index:-1;inset-block:6% 4%;inset-inline-start:-4%;width:min(62vw,880px);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent);background:none}
+[dir=ltr] .heroart{inset-inline-start:auto;inset-inline-end:-4%;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
+.heroart::before{display:none}.heroart img{object-fit:contain;animation:none}
+.hero .t1{display:none}
+@media(max-width:700px){.heroart{width:120vw;inset-block:auto 0;height:48%;opacity:.55}}
+.banner{aspect-ratio:21/8;border-radius:var(--r);margin-bottom:18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.numbg{position:absolute;inset:0;opacity:.55;background:none}.numbg::before{display:none}.numbg img{animation:none;mix-blend-mode:soft-light}
+.nums .wrap{position:relative;z-index:1}
+.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center}
+.cta2{text-align:start}
+.cta2 h2{margin:18px 0 34px;max-width:11ch}
+.cta2 .row{justify-content:flex-start}
+.door{aspect-ratio:4/3;border-radius:var(--r);box-shadow:0 40px 70px -40px rgba(0,0,0,.4)}
+@media(max-width:820px){.cta-grid{grid-template-columns:1fr}.banner{aspect-ratio:16/9}}
+
+.heroart{inset-inline-start:auto!important;inset-inline-end:auto!important;left:-6%;right:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 70%)!important;mask-image:radial-gradient(ellipse at center,#000 42%,transparent 70%)!important}
+[dir=ltr] .heroart{left:auto;right:-6%}
+.numbg{opacity:.28}
+@media(max-width:700px){.heroart{left:-10%!important;right:auto!important}[dir=ltr] .heroart{left:auto!important;right:-10%!important}}
+
+.heroart{-webkit-mask-image:none!important;mask-image:none!important;width:min(52vw,760px);left:-8%}
+.heroart img{-webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 40%,transparent 68%)}
+@media(max-width:700px){.heroart{width:110vw;height:42%;opacity:.7}}
+.heroart{left:-8%!important;right:auto!important}
+[dir=ltr] .heroart{left:auto!important;right:-8%!important}
+@media(max-width:700px){.heroart{left:-12%!important}[dir=ltr] .heroart{left:auto!important;right:-12%!important}}

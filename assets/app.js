@@ -18,7 +18,7 @@
   /* ---- AI-generated image slots: swap in real files if present ---- */
   $$('[data-slot]').forEach(function(s){
     var n=s.getAttribute('data-slot'),img=new Image();
-    img.alt='';img.loading='lazy';
+    img.alt='';img.decoding='async';
     img.onload=function(){s.insertBefore(img,s.firstChild);var t=$('.tag',s);if(t)t.remove()};
     img.src='assets/gen/'+n+'.webp';
   });
