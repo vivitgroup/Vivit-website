@@ -46,6 +46,10 @@
   function lift(){if(!lf)return;var r=lf.getBoundingClientRect(),t=r.height-w.innerHeight,p=Math.min(Math.max(-r.top/t,0),1);var e=Math.min(Math.max((p-.15)/.6,0),1);pin.style.setProperty('--p',reduce?1:e.toFixed(3));if(fl)fl.textContent=e>.5?'HOSPITALITY':'TECH';}
   w.addEventListener('scroll',lift,{passive:true});lift();
 
+
+  /* contact form -> WhatsApp */
+  var cf=$('#cf');if(cf)cf.addEventListener('submit',function(e){e.preventDefault();var f=cf.elements,t='VIVIT — '+f.n.value+(f.c.value?' ('+f.c.value+')':'')+'\n'+f.s.value+'\n'+f.m.value;w.open('https://wa.me/201156802222?text='+encodeURIComponent(t),'_blank','noopener')});
+
   /* menu */
   var sh=$('#sheet');
   $('#burger').addEventListener('click',function(){sh.classList.toggle('open')});
