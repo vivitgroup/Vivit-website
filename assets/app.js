@@ -67,6 +67,10 @@
   }
   if(scenes.length)requestAnimationFrame(tickScenes);
 
+
+  /* service explorer */
+  $$('.stt').forEach(function(b){b.addEventListener('click',function(){var i=b.dataset.st;$$('.stt').forEach(function(x){x.classList.toggle('on',x===b)});$$('.spane').forEach(function(x){x.classList.toggle('on',x.dataset.p===i);x.scrollLeft=0})})});
+
   /* menu */
   var sh=$('#sheet');
   $('#burger').addEventListener('click',function(){sh.classList.toggle('open')});
