@@ -1,2 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://www.vivit-group.com/sitemap.xml

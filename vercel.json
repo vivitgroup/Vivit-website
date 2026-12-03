@@ -1,5 +1,43 @@
-{"headers":[
-{"source":"/assets/fonts/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-{"source":"/assets/gen/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]},
-{"source":"/assets/(.*)\\.(css|js)","headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]}
-]}
+{
+ "headers": [
+  {
+   "source": "/assets/fonts/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/assets/gen/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=604800"
+    }
+   ]
+  },
+  {
+   "source": "/assets/(.*)\\.(css|js)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/en/:path*",
+   "destination": "/:path*"
+  },
+  {
+   "source": "/ar",
+   "destination": "/ar/index.html"
+  }
+ ],
+ "cleanUrls": true,
+ "trailingSlash": false
+}

@@ -25,3 +25,8 @@ Upload the contents to a GitHub repo → Vercel Import → Deploy → add domain
 - Apple tree → "Make your brand special" growing tree (SVG)
 - Hanging logo pendulum → "We got you" section
 Client reels (13) are in `assets/reels/` (compressed, muted, 12s loops, lazy-loaded).
+
+## v3 — magazine look + SEO/GEO/AEO
+- Visual system: flat editorial posters (red/cream/navy/mustard), images from the 300-prompt UI kit in `assets/k/`.
+- `tools/build_seo.py` regenerates ~1,160 static SEO pages (EN at `/<path>`, `/en/<path>` rewrite; AR at `/ar/<path>`) plus `sitemap*.xml`, `robots.txt`, `llms.txt` from `tools/seo-source.txt`. Each page: title, meta, canonical, hreflang, H1, body, FAQ, JSON-LD (Organization, FAQPage, BreadcrumbList), related links.
+- Real contact data now taken from the SEO source: +20 115 680 2222, info@vivit-group.com, Westgate Business Hub CI-316. Still unconfirmed: homepage stats (50+ clients, 25.1K), live links.
