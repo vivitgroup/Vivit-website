@@ -17,3 +17,11 @@ Upload the contents to a GitHub repo → Vercel Import → Deploy → add domain
 - Live links for HoosBee, Lighthouse, Mis Five (only TNG and Bin Siddiq are linked).
 - Stats (50+ clients, 12+ industries, 5+ years, 25.1K followers) are from the earlier designs; confirm.
 - All gradient images until the GPT images are added.
+
+## Motion sources (from VIVIT's own reels, rebuilt as code)
+- Elevator "Welcome" LED → site loader
+- Newspaper "Are you VIVIT?" → flip headline section
+- Lamps (slow vs fast) → "Better choice" section
+- Apple tree → "Make your brand special" growing tree (SVG)
+- Hanging logo pendulum → "We got you" section
+Client reels (13) are in `assets/reels/` (compressed, muted, 12s loops, lazy-loaded).

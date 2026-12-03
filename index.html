@@ -20,7 +20,7 @@
 
 <div class="progress" id="prog"></div>
 <div class="cursor" id="cur"></div>
-<div class="loader" id="loader"><svg style="color:#A71A25"><use href="#vmark"/></svg></div>
+<div class="loader" id="loader"><canvas id="led" width="840" height="200"></canvas></div>
 
 <header class="nav" id="nav"><div class="wrap"><div class="bar">
   <a class="logo" href="#top"><svg style="color:#A71A25"><use href="#vmark"/></svg><span>VIVIT<b>-GROUP</b></span></a>
@@ -117,6 +117,16 @@
   </div>
 </div></section>
 
+
+<!-- ARE YOU VIVIT (from the newspaper reel) -->
+<section class="paper"><div class="wrap">
+  <div class="np rv"><div class="np-top"><svg style="color:#A71A25"><use href="#vmark"/></svg><span>THE VIVIT TIMES</span><span>EST. 2021</span></div>
+    <div class="flip"><span class="f1">ARE YOU READY?</span><span class="f2">ARE YOU VIVIT?</span></div>
+    <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="rv ptxt"><span class="eyebrow" data-en="Your story, front page" data-ar="قصتك على الصفحة الأولى">قصتك على الصفحة الأولى</span>
+    <h2 data-en="Make your brand <em>the headline.</em>" data-ar="خلّي براندك <em>هو العنوان.</em>">خلّي براندك <em>هو العنوان.</em></h2></div>
+</div></section>
+
 <!-- TECH HOUSE -->
 <section class="tech" id="tech"><div class="glow"></div><div class="wrap">
   <div class="head rv"><span class="eyebrow">The Tech House</span>
@@ -162,17 +172,36 @@
 <section class="reels" id="reels"><div class="wrap">
   <span class="eyebrow" data-en="In motion" data-ar="بالحركة">بالحركة</span>
   <h2 style="margin-top:16px" data-en="Work that <em>moves.</em>" data-ar="شغل <em>بيتحرك.</em>">شغل <em>بيتحرك.</em></h2></div>
-  <div class="rail" id="rail">
-    <div class="rl slot" data-slot="reel-1" style="--c1:#A71A25;--c2:#E3A93B;--c3:#141210"><span class="play"></span><span class="cap">VIVIT</span></div>
-    <div class="rl slot" data-slot="reel-2" style="--c1:#FBB46C;--c2:#CBB8FF;--c3:#DCF46A"><span class="play"></span><span class="cap">TNG</span></div>
-    <div class="rl slot" data-slot="reel-3" style="--c1:#01204F;--c2:#38B6FF;--c3:#05080F"><span class="play"></span><span class="cap">Oura Shutter</span></div>
-    <div class="rl slot" data-slot="reel-4" style="--c1:#141210;--c2:#E3A93B;--c3:#A71A25"><span class="play"></span><span class="cap">NHB</span></div>
-    <div class="rl slot" data-slot="reel-5" style="--c1:#D23544;--c2:#FBB46C;--c3:#01204F"><span class="play"></span><span class="cap">Play Hub</span></div>
-    <div class="rl slot" data-slot="reel-6" style="--c1:#5B1A2B;--c2:#C9A24B;--c3:#141210"><span class="play"></span><span class="cap">Bin Siddiq</span></div>
-    <div class="rl slot" data-slot="reel-7" style="--c1:#1D6B52;--c2:#DCF46A;--c3:#05080F"><span class="play"></span><span class="cap">Events</span></div>
-    <div class="rl slot" data-slot="reel-8" style="--c1:#A71A25;--c2:#01204F;--c3:#E3A93B"><span class="play"></span><span class="cap">HoosBee</span></div>
+  <div class="railw"><div class="rail" id="rail">
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-1.webp" data-src="assets/reels/reel-1.mp4"></video><span class="cap">Oura Shutter</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-2.webp" data-src="assets/reels/reel-2.mp4"></video><span class="cap">TNG</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-3.webp" data-src="assets/reels/reel-3.mp4"></video><span class="cap">NHB</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-4.webp" data-src="assets/reels/reel-4.mp4"></video><span class="cap">Play Hub</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-5.webp" data-src="assets/reels/reel-5.mp4"></video><span class="cap">Oura Shutter</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-6.webp" data-src="assets/reels/reel-6.mp4"></video><span class="cap">NHB</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-7.webp" data-src="assets/reels/reel-7.mp4"></video><span class="cap">TNG</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-8.webp" data-src="assets/reels/reel-8.mp4"></video><span class="cap">Events</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-9.webp" data-src="assets/reels/reel-9.mp4"></video><span class="cap">Play Hub</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-10.webp" data-src="assets/reels/reel-10.mp4"></video><span class="cap">Oura Shutter</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-11.webp" data-src="assets/reels/reel-11.mp4"></video><span class="cap">NHB</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-12.webp" data-src="assets/reels/reel-12.mp4"></video><span class="cap">Real Estate</span></div>
+    <div class="rl"><video muted loop playsinline preload="none" poster="assets/reels/reel-13.webp" data-src="assets/reels/reel-13.mp4"></video><span class="cap">Oura Shutter</span></div>
+  </div>
   </div>
 </section>
+
+
+<!-- BETTER CHOICE (from the lamps reel) -->
+<section class="lamps"><div class="wrap">
+  <h2 class="rv" data-en="Better <em>choice.</em>" data-ar="الاختيار <em>الأحسن.</em>">الاختيار <em>الأحسن.</em></h2>
+  <div class="stage" aria-hidden="true">
+    <div class="rod"></div>
+    <div class="lamp l1"><i class="cord"></i><svg viewBox="0 0 60 40"><path d="M6 36C8 14 20 4 30 4s22 10 24 32z" fill="#141210"/></svg><b class="cone"></b>
+      <svg class="turtle" viewBox="0 0 120 70"><path d="M10 56C14 22 40 8 62 8s42 16 46 48z" fill="#141210"/><circle cx="108" cy="46" r="9" fill="#141210"/><rect x="28" y="54" width="14" height="12" rx="4" fill="#141210"/><rect x="76" y="54" width="14" height="12" rx="4" fill="#141210"/></svg></div>
+    <div class="lamp l2"><i class="cord"></i><svg viewBox="0 0 60 40"><path d="M6 36C8 14 20 4 30 4s22 10 24 32z" fill="#141210"/></svg><b class="cone"></b>
+      <div class="fast"><svg style="color:#A71A25"><use href="#vmark"/></svg><i></i><i></i><i></i></div></div>
+  </div>
+</div></section>
 
 <!-- POSTERS -->
 <section class="posters"><div class="wrap">
@@ -189,6 +218,14 @@
     <div class="pp slot rv" data-slot="poster-8" style="--c1:#A71A25;--c2:#F6F0E4;--c3:#141210;--d:.18s"></div>
   </div>
   <p style="margin-top:30px"><a class="btn ghost" href="https://www.behance.net/vivitgroup" target="_blank" rel="noopener" data-mag><span data-en="See more on Behance" data-ar="شوف أكتر على Behance">شوف أكتر على Behance</span><i>↗</i></a></p>
+</div></section>
+
+
+<!-- TREE (from the apple-tree reel) -->
+<section class="tree" id="tree"><div class="wrap">
+  <span class="eyebrow" style="color:#fff" data-en="Brand growth" data-ar="نمو البراند">نمو البراند</span>
+  <h2 data-en="Make your brand <em>special.</em>" data-ar="خلّي براندك <em>مميز.</em>">خلّي براندك <em>مميز.</em></h2>
+  <svg id="treesvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
 </div></section>
 
 <!-- PROCESS -->
@@ -211,6 +248,12 @@
   <div class="rv" style="--d:.16s"><div class="n"><span data-count="5">0</span>+</div><div class="l" data-en="Years in market" data-ar="سنين في السوق">سنين في السوق</div></div>
   <div class="rv" style="--d:.24s"><div class="n"><span data-count="25.1" data-dec="1">0</span>K</div><div class="l" data-en="Own followers" data-ar="متابع على صفحاتنا">متابع على صفحاتنا</div></div>
 </div></div></section>
+
+
+<!-- PENDULUM (from the hanging-logo reel) -->
+<section class="pend"><div class="thread"><i></i><b><svg style="color:#A71A25"><use href="#vmark"/></svg></b></div>
+  <div class="wrap"><h2 class="rv" data-en="We got <em>you.</em>" data-ar="إحنا <em>معاك.</em>">إحنا <em>معاك.</em></h2>
+  <p class="rv lead" style="margin:14px auto 0;color:#fff;opacity:.85;text-align:center" data-en="STRATEGY · CONTENT · GROWTH" data-ar="STRATEGY · CONTENT · GROWTH">STRATEGY · CONTENT · GROWTH</p></div></section>
 
 <!-- CTA -->
 <section class="cta2" id="contact"><div class="wrap">
