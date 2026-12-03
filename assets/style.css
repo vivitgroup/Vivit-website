@@ -414,3 +414,17 @@ html[dir=rtl] .rc2 p{direction:rtl}
 .btn,.links a,.lang,.burger,#sheet a{min-height:44px;display:inline-flex;align-items:center}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lift2{height:auto}.pin{position:relative;height:auto;--p:1!important}}
+/* hero v2: text lives in the video */
+.ht2 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hlogo{width:min(70%,420px);height:auto;margin-bottom:10px;filter:drop-shadow(0 0 0 transparent)}
+@media(max-width:860px){.hlogo{display:none}.hv::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(120,10,20,.88))}.ht2{padding-bottom:36px}.scrl{display:none}.ht2 .kick{display:none}}
+@media(min-width:861px){.hlogo{background:var(--cream);padding:18px 26px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:min(62%,380px)}}
+/* shorter mobile page */
+@media(max-width:860px){
+ .pgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+ .pgrid::-webkit-scrollbar{display:none}.pgrid img{flex:0 0 68vw;scroll-snap-align:center;width:68vw;height:auto}
+ .dv3{grid-template-columns:1fr;gap:12px}.dv{min-height:280px}
+ .sec{padding-block:56px}.case{padding-block:44px}.lift2{height:220vh}
+ #faq{padding-block:40px}
+}
+.lang{min-width:46px;padding-inline:10px;justify-content:center}
