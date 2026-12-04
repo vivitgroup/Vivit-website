@@ -32,7 +32,7 @@ $$('[data-step]').forEach(function(box){var im=$$('img',box),caps=$$('.wcap span
 $$('.fchip').forEach(function(c){c.addEventListener('click',function(){$$('.fchip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var s=c.dataset.f;$$('.svc').forEach(function(v){v.hidden=!(s==='all'||v.dataset.st===s)})})});
 $$('.svc').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault();var sel=$('#cf select');if(sel)sel.value=s.dataset.name;var c=$('#contact');if(c)c.scrollIntoView()})});
 /* ---------- pendulum ---------- */
-var pe=$('.pend');
+var pe=$('.pend[data-words]');
 if(pe){var needs=JSON.parse(pe.dataset.words),you=JSON.parse(pe.dataset.you),sg=$('.sg',pe),pv=$('.pv',pe),n=0,wi=0;
  function set(txt){sg.setAttribute('data-en',txt[0]);sg.setAttribute('data-ar',txt[1]);sg.textContent=lang==='ar'?txt[1]:txt[0]}
  set(needs[0]);
