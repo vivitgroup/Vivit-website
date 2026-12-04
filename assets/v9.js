@@ -44,6 +44,13 @@ if(tm){var L=JSON.parse(tm.dataset.lines),b=$('.tbody',tm),started=0;
  tm.addEventListener('seen',function(){if(started)return;started=1;var li=0;(function nextLine(){if(li>=L.length)return;var ln=L[li++],el=d.createElement('div');el.className=ln.k;b.appendChild(el);var ci=0;(function ch(){el.textContent=ln.t.slice(0,++ci);if(ci<ln.t.length)setTimeout(ch,ln.k==='cmd'?32:10);else setTimeout(nextLine,ln.k==='cmd'?260:120)})()})()})}
 /* ---------- checklist ---------- */
 $$('.lg2').forEach(function(box){box.addEventListener('seen',function(){$$('li',box).forEach(function(li,k){setTimeout(function(){li.classList.add('in')},k*300)})})});
+/* ---------- real videos: play only while visible ---------- */
+$$('video[data-play]').forEach(function(v){if(!io)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';v.play().catch(function(){})}else v.pause()})},{threshold:.35});o.observe(v)});
+/* lobby intro: elevator film, once per session */
+var intro=$('#intro');
+if(intro){var iv=$('video',intro);function endIntro(){intro.classList.remove('on');iv.pause();SS.set('vv-intro','1')}
+ if(!SS.get('vv-intro')){intro.classList.add('on');var pp=iv.play();if(pp&&pp.catch)pp.catch(endIntro);iv.addEventListener('ended',endIntro);setTimeout(endIntro,13000)}
+ $('.skipi',intro).addEventListener('click',endIntro)}
 /* ---------- lightbox ---------- */
 var lb=$('#lb');
 if(lb){$$('[data-big]').forEach(function(x){x.addEventListener('click',function(){$('img',lb).src=x.dataset.big;lb.classList.add('on')})});lb.addEventListener('click',function(){lb.classList.remove('on')})}

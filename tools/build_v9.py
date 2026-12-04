@@ -77,6 +77,10 @@ def faq(items, ids=None):
     out = ''.join(f'<details class="rv"><summary data-en="{a(qe)}" data-ar="{a(qa)}">{qa}</summary><p data-en="{a(ae)}" data-ar="{a(aa)}">{aa}</p></details>' for qe, qa, ae, aa in items)
     return f'<section class="sec" id="faq"><div class="wrap">{head_block(("FAQ","أسئلة"),"Questions, <em>answered.</em>","أسئلة، <em>وإجابات.</em>")}<div class="fl">{out}</div></div></section>'
 
+def pendvideo(chips):
+    cs = ''.join(f'<a href="{h}">{sp(e, ar)}</a>' for h, e, ar in chips)
+    return f'''<section class="pend vid" id="wegot"><div class="pt">{tx('span','What do you need?','محتاج إيه؟','kick')}</div><video src="/assets/vid/wegot.mp4" poster="/assets/vid/wegot.jpg" width="540" height="960" muted loop playsinline preload="none" data-play aria-label="We got you"></video><div class="pchips">{cs}</div></section>'''
+
 def pendulum(words, chips):
     wd = json.dumps(words, ensure_ascii=False); yd = json.dumps(['We got you.', 'إحنا معاك.'], ensure_ascii=False)
     cs = ''.join(f'<a href="{h}">{sp(e, ar)}</a>' for h, e, ar in chips)
@@ -132,7 +136,7 @@ def build_lobby():
 <div class="skip"><a id="cont" hidden href="#"><span data-en="Continue to" data-ar="كمّل على">كمّل على</span> <b></b></a><a href="/vivit-marketing" data-go="mkt">Marketing</a><a href="/tech" data-go="tech">Technology</a><a href="/hospitality" data-go="hosp">Hospitality</a></div></div>
 <div class="panel" role="group" aria-label="Elevator floors">{I('LOBBY-02','on','',True,' data-s="off"')}{I('LOBBY-03','','',False,' data-s="hosp"')}{I('LOBBY-04','','',False,' data-s="tech"')}{I('LOBBY-05','','',False,' data-s="mkt"')}
 <div class="lcd" aria-live="polite">طالع؟</div>{bts}</div>
-<div class="hint" data-en="Press 1 · 2 · 3" data-ar="اضغط ١ · ٢ · ٣">اضغط ١ · ٢ · ٣</div><div id="ride"></div></main>
+<div class="hint" data-en="Press 1 · 2 · 3" data-ar="اضغط ١ · ٢ · ٣">اضغط ١ · ٢ · ٣</div><div id="ride"></div><div id="intro"><video src="/assets/vid/elevator.mp4" poster="/assets/vid/elevator.jpg" muted playsinline preload="auto"></video><button class="skipi" data-en="Skip ›" data-ar="‹ تخطّي">‹ تخطّي</button></div></main>
 <div class="sr"><h2>VIVIT Group</h2><p>VIVIT Group is an Egyptian group of three divisions: VIVIT-MARKETING (strategy, content, performance, production, SEO/GEO/AEO), VIVIT-TECHNOLOGY (websites, apps, ERP, chatbots, AI assistants) and VIVIT-HOSPITALITY (management of hotel units, apartments and villas). Office: West Gate Mall, 6th of October City, Egypt.</p><a href="/vivit-marketing">VIVIT Marketing</a><a href="/tech">VIVIT Technology</a><a href="/hospitality">VIVIT Hospitality</a></div>
 <script src="/assets/v9.js?v=9" defer></script></body></html>'''
     open('index.html', 'w').write(h)
@@ -169,7 +173,7 @@ def build_mkt():
               ('Book an intro meeting', 'احجز اجتماع تعريفي'), ('See the work', 'شوف شغلنا', '#work'), ('Floor 1 · Marketing', 'الدور ١ · تسويق'))
     h += strip(co, 0)
     # newspaper
-    h += f'''<section class="sec a"><div class="wrap np"><div class="rv">{I('MARK-28','','')}</div><div class="rv">{hh('h2','big','Are you<i>VIVIT?</i>','إنت<i>VIVIT؟</i>')}
+    h += f'''<section class="sec a"><div class="wrap np"><div class="rv vframe"><video src="/assets/vid/news.mp4" poster="/assets/vid/news.jpg" width="540" height="960" muted loop playsinline preload="none" data-play aria-label="Are you VIVIT?"></video></div><div class="rv">{hh('h2','big','Are you<i>VIVIT?</i>','إنت<i>VIVIT؟</i>')}
 {tx('p','Strategy. Marketing. Growth. One team under one roof.','استراتيجية. تسويق. نمو. فريق واحد تحت سقف واحد.','',"style='margin-top:22px;font-weight:700;font-size:1.2em'")}</div></div></section>'''
     # signal line
     objs = [('MARK-23', 'Strategy', 'استراتيجية'), ('MARK-24', 'Production', 'إنتاج'), ('MARK-25', 'Your voice', 'صوتك'), ('MARK-26', 'Events', 'فعاليات'), ('MARK-27-thread', 'The world', 'العالم')]
@@ -200,8 +204,7 @@ def build_mkt():
           ('MARK-32-05', 'GROWTH', 'نمو', 'SEAS — 29.7x return on ad spend.', 'SEAS — عائد 29.7 ضعف على الإعلان.'), ('MARK-32-06', 'CAMPAIGNS', 'حملات', 'Launch campaigns, start to finish.', 'حملات إطلاق من الأول للآخر.')]
     wc = ''.join(f'<div class="card wt rv" style="--d:{k*.06:.2f}s">{I(i,"","")}<div><h3 data-en="{e}" data-ar="{ar}">{ar}</h3><p data-en="{de}" data-ar="{da}">{da}</p></div></div>' for k, (i, e, ar, de, da) in enumerate(wk))
     h += f'<section class="sec" id="work"><div class="wrap">{head_block(("Selected work","شغل مختار"),"Accounts we <em>grow.</em>","حسابات <em>بنكبّرها.</em>")}<div class="wk">{wc}</div></div></section>'
-    h += pendulum([['Need a brand?', 'محتاج براند؟'], ['Need ads?', 'محتاج إعلانات؟'], ['Need a website?', 'محتاج موقع؟'], ['Need an app?', 'محتاج تطبيق؟'], ['Need SEO?', 'محتاج SEO؟'], ['Need content?', 'محتاج محتوى؟']],
-                  [('#services', 'Branding', 'هوية'), ('#services', 'Ads', 'إعلانات'), ('/tech', 'Website', 'موقع'), ('/tech', 'App', 'تطبيق'), ('#services', 'SEO · GEO · AEO', 'SEO · GEO · AEO'), ('#services', 'Content', 'محتوى')])
+    h += pendvideo([('#services', 'Branding', 'هوية'), ('#services', 'Ads', 'إعلانات'), ('/tech', 'Website', 'موقع'), ('/tech', 'App', 'تطبيق'), ('#services', 'SEO · GEO · AEO', 'SEO · GEO · AEO'), ('#services', 'Content', 'محتوى')])
     h += full(co, 15, 'Built to <em>be remembered.</em>', 'متعمل <em>عشان يتفتكر.</em>')
     h += f'<section class="sec" id="process"><div class="wrap">{head_block(("How we work","طريقتنا"),"Your first <em>90 days.</em>","أول <em>٩٠ يوم</em> معانا.")}' + process('MARK', [
         ('Days 1–15', 'Discover', 'اكتشف', 'Audit, goals and audience — a clear brief.', 'فحص وأهداف وجمهور — بريف واضح.'), ('Days 16–45', 'Build', 'ابني', 'Strategy, identity and the first content system.', 'استراتيجية وهوية وأول سيستم محتوى.'),
@@ -253,8 +256,6 @@ def build_tech():
         ('Week 1', 'Discover', 'اكتشف', 'Goals, users, scope — a clear brief before a line of code.', 'أهداف ومستخدمين ونطاق — بريف واضح قبل أول سطر كود.'), ('Weeks 2–3', 'Design', 'صمّم', 'Wireframes, UI and flows you approve first.', 'رسمات وتصميم وتدفقات بتوافق عليها الأول.'),
         ('Weeks 4–7', 'Build', 'ابني', 'Sprints with weekly demos. You see it grow.', 'سبرنتات وديمو أسبوعي. بتشوفه وهو بيكبر.'), ('Launch +', 'Launch & support', 'أطلق وادعم', 'Go live, monitor, fix, improve — we stay on call.', 'إطلاق ومراقبة وتحسين — وإحنا معاك.')],
         ['TECH-16', 'TECH-17', 'TECH-18', 'TECH-19']) + '</div></section>'
-    h += pendulum([['Need a website?', 'محتاج موقع؟'], ['Need an app?', 'محتاج تطبيق؟'], ['Need an ERP?', 'محتاج ERP؟'], ['Need a chatbot?', 'محتاج شات بوت؟'], ['Need an AI assistant?', 'محتاج مساعد AI؟'], ['Need a dashboard?', 'محتاج داشبورد؟']],
-                  [('#contact', 'Website', 'موقع'), ('#contact', 'App', 'تطبيق'), ('#contact', 'ERP', 'ERP'), ('#contact', 'Chatbot', 'شات بوت'), ('#contact', 'AI', 'AI')])
     h += faq([('What do you build?', 'بتبنوا إيه؟', 'Bilingual websites and stores, mobile apps, ERP systems, chatbots and AI assistants.', 'مواقع ومتاجر بلغتين وتطبيقات موبايل وسيستم ERP وشات بوت ومساعدين ذكاء اصطناعي.'),
               ('How long does a website take?', 'الموقع بياخد قد إيه؟', 'Most business sites go live in 3–6 weeks, depending on scope.', 'أغلب مواقع الشركات بتطلع في ٣–٦ أسابيع حسب النطاق.'),
               ('Do you support the system after launch?', 'بتدعموا السيستم بعد الإطلاق؟', 'Yes — hosting, monitoring, fixes and improvements are part of how we work.', 'أيوه — الاستضافة والمراقبة والإصلاح والتحسين جزء من شغلنا.'),
@@ -300,8 +301,6 @@ def build_hosp():
         ('Day 1', 'Onboard', 'ابدأ', 'We visit, check the unit and agree the standards.', 'بنزور الوحدة ونتفق على المستوى.'), ('Week 1', 'Prepare & list', 'جهّز وانشر', 'Photos, listing, pricing and house rules ready.', 'صور وإعلان وتسعير وقواعد البيت جاهزين.'),
         ('Every stay', 'Host', 'استضيف', 'Guests, cleaning and support around the clock.', 'ضيوف ونضافة ودعم على مدار الساعة.'), ('Monthly', 'Report & grow', 'قرّر وكبّر', 'A clear report and what we improve next.', 'تقرير واضح وإيه اللي هنحسّنه بعد كده.')],
         ['HOSP-16', 'HOSP-17', 'HOSP-18', 'HOSP-19']) + '</div></section>'
-    h += pendulum([['Need guests?', 'محتاج ضيوف؟'], ['Need clean units?', 'محتاج وحدات نضيفة؟'], ['Need pricing?', 'محتاج تسعير؟'], ['Need reviews?', 'محتاج تقييمات؟'], ['Need reports?', 'محتاج تقارير؟'], ['Need peace of mind?', 'محتاج راحة بال؟']],
-                  [('#contact', 'Guests', 'ضيوف'), ('#contact', 'Cleaning', 'نضافة'), ('#contact', 'Pricing', 'تسعير'), ('#contact', 'Reviews', 'تقييمات'), ('#contact', 'Reports', 'تقارير')])
     h += faq([('What does VIVIT-HOSPITALITY manage?', 'VIVIT-HOSPITALITY بتدير إيه؟', 'Short-stay apartments, hotel units and villas — guests, cleaning, pricing, reviews and reports.', 'شقق إقامة قصيرة ووحدات فندقية وفيلات — ضيوف ونضافة وتسعير وتقييمات وتقارير.'),
               ('Where do you operate?', 'بتشتغلوا فين؟', 'Cairo and Giza today, including Nile-view and New Cairo units.', 'القاهرة والجيزة حالياً، منها وحدات على النيل وفي القاهرة الجديدة.'),
               ('Do I stay in control of my unit?', 'هفضل متحكم في وحدتي؟', 'Always. You get clear reports and approve what matters.', 'دايماً. بتاخد تقارير واضحة وبتوافق على المهم.'),
