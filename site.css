@@ -1118,7 +1118,7 @@ html:not([dir=rtl]) .mh-about__in>.mh-about__img{order:2}
 .mh-navy{background:var(--mh-navy);color:#fff;padding-block:clamp(80px,10vw,150px);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px}
 .mh-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,72px)}
 .mh-four>div{display:grid;gap:16px;justify-items:start;padding:26px 0 0;border-top:1px solid rgba(255,255,255,.22)}
-.mh-four span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--mh-yel);color:var(--mh-navy)}
+.mh-four>div>span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--mh-yel);color:var(--mh-navy)}
 .mh-four h3{color:#fff;font-size:var(--fs-h3)}
 /* work */
 .mh-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(32px,4vw,56px)}
@@ -1200,3 +1200,5 @@ html.screen-on .mh-art img{max-height:calc(var(--vvh,100vh) - var(--navh,72px) -
 }
 .mh-art img,.mhsvc__img img{mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 72%,transparent 100%)}
 .mh h1{font-size:clamp(44px,6vw,88px)}
+
+.mh-four h3 span{display:inline;width:auto;height:auto;background:none;border-radius:0}
