@@ -1,13 +1,13 @@
 /* VIVIT Group design system — generated from tokens.json */
-@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
 @font-face{font-family:"Cairo";src:url("fonts/cairo-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-latin-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-latin-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
 :root, [data-theme="marketing"] {
   --paper: var(--n-100);
   --paper-raised: var(--n-50);
@@ -160,8 +160,8 @@
   --z-modal: 70;
   --z-toast: 80;
   --z-tooltip: 90;
-  --font-display: Montserrat, Cairo, system-ui, sans-serif;
-  --font-body: Cairo, Montserrat, system-ui, sans-serif;
+  --font-display: Cairo, system-ui, sans-serif;
+  --font-body: Cairo, system-ui, sans-serif;
 }
 .display-xl{font-family:var(--font-display);font-size:60px;line-height:1.0;font-weight:800;letter-spacing:-0.02em;}
 .heading-1{font-family:var(--font-display);font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;}
