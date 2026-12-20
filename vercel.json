@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/pages/lobby.html", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(img|video|fonts)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
+  ]
+}

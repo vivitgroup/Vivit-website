@@ -1,0 +1,181 @@
+/* VIVIT Group design system — generated from tokens.json */
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat-latin-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-arabic-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Cairo";src:url("fonts/cairo-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+:root, [data-theme="marketing"] {
+  --paper: var(--n-100);
+  --paper-raised: var(--n-50);
+  --paper-sunk: var(--n-200);
+  --ink: var(--n-900);
+  --ink-muted: var(--n-600);
+  --line: rgba(20,17,15,0.15);
+  --line-strong: var(--n-500);
+  --brand: #A71A25;
+  --brand-hover: #8C141E;
+  --on-brand: #F6F0E4;
+  --brand-text: #A71A25;
+  --brand-soft: #F6E3E1;
+  --deep: #01204F;
+  --on-deep: #F6F0E4;
+  --accent: #E3A93B;
+  --on-accent: #14110F;
+  --focus: #01204F;
+  --n-50: #FCF8EE;
+  --n-100: #F6F0E4;
+  --n-200: #ECE4D5;
+  --n-300: #DDD3C2;
+  --n-400: #B9AE9F;
+  --n-500: #857A6C;
+  --n-600: #5B534A;
+  --n-700: #3F3933;
+  --n-800: #27221E;
+  --n-900: #14110F;
+  --success: #1E7A46;
+  --success-soft: #E3F1E8;
+  --warning: #8A5A00;
+  --warning-soft: #FBEFD5;
+  --danger: #B42318;
+  --danger-soft: #FBE4E1;
+  --info: #1D4ED8;
+  --info-soft: #E3EAFB;
+  --shadow-sm: 0 1px 2px rgba(20,17,15,0.08);
+  --shadow-md: 0 18px 36px -22px rgba(20,17,15,0.45);
+  --shadow-lg: 0 36px 72px -36px rgba(20,17,15,0.6);
+}
+[data-theme="tech"] {
+  --paper: var(--n-100);
+  --paper-raised: #FFFFFF;
+  --paper-sunk: var(--n-200);
+  --ink: var(--n-900);
+  --ink-muted: var(--n-600);
+  --line: rgba(11,18,32,0.14);
+  --line-strong: var(--n-500);
+  --brand: #38BDF8;
+  --brand-hover: #0EA5E9;
+  --on-brand: #0B1220;
+  --brand-text: #0369A1;
+  --brand-soft: #DDF2FD;
+  --deep: #0B1220;
+  --on-deep: #EAF6FE;
+  --accent: #7DD3FC;
+  --on-accent: #0B1220;
+  --focus: #0369A1;
+  --n-50: #F8FBFE;
+  --n-100: #F2F8FC;
+  --n-200: #E3EEF6;
+  --n-300: #CFDDE8;
+  --n-400: #9FB1C1;
+  --n-500: #6B7C8C;
+  --n-600: #4A5B6B;
+  --n-700: #2E3B49;
+  --n-800: #1A2533;
+  --n-900: #0B1220;
+  --success: #1E7A46;
+  --success-soft: #E3F1E8;
+  --warning: #8A5A00;
+  --warning-soft: #FBEFD5;
+  --danger: #B42318;
+  --danger-soft: #FBE4E1;
+  --info: #1D4ED8;
+  --info-soft: #E3EAFB;
+}
+[data-theme="hospitality"] {
+  --paper: var(--n-100);
+  --paper-raised: var(--n-50);
+  --paper-sunk: var(--n-200);
+  --ink: var(--n-900);
+  --ink-muted: var(--n-600);
+  --line: rgba(42,27,10,0.17);
+  --line-strong: var(--n-500);
+  --brand: #B8832E;
+  --brand-hover: #C9974C;
+  --on-brand: #2A1B0A;
+  --brand-text: #8A5F18;
+  --brand-soft: #F3E6CC;
+  --deep: #2A1B0A;
+  --on-deep: #F7F1E6;
+  --accent: #9C3F1E;
+  --on-accent: #F7F1E6;
+  --focus: #2A1B0A;
+  --n-50: #FDF9F0;
+  --n-100: #F7F1E6;
+  --n-200: #EFE5D3;
+  --n-300: #E2D3B8;
+  --n-400: #BFAE90;
+  --n-500: #8E7E62;
+  --n-600: #6B5A44;
+  --n-700: #4A3A26;
+  --n-800: #352613;
+  --n-900: #2A1B0A;
+  --success: #1E7A46;
+  --success-soft: #E3F1E8;
+  --warning: #8A5A00;
+  --warning-soft: #FBEFD5;
+  --danger: #B42318;
+  --danger-soft: #FBE4E1;
+  --info: #1D4ED8;
+  --info-soft: #E3EAFB;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0px;
+  --radius-sm: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --container: 1240px;
+  --gutter-mobile: 20px;
+  --gutter-desktop: 40px;
+  --nav-height: 72px;
+  --touch-min: 44px;
+  --bp-sm: 360px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+  --bp-2xl: 1920px;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-reveal: 500ms;
+  --dur-overlay: 320ms;
+  --dur-elevator: 2000ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --z-nav: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+  --z-tooltip: 90;
+  --font-display: Montserrat, Cairo, system-ui, sans-serif;
+  --font-body: Cairo, Montserrat, system-ui, sans-serif;
+}
+.display-xl{font-family:var(--font-display);font-size:60px;line-height:1.0;font-weight:800;letter-spacing:-0.02em;}
+.heading-1{font-family:var(--font-display);font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;}
+.heading-2{font-family:var(--font-display);font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-0.01em;}
+.heading-3{font-family:var(--font-display);font-size:24px;line-height:1.2;font-weight:800;}
+.eyebrow{font-family:var(--font-display);font-size:13px;line-height:1.0;font-weight:800;letter-spacing:0.14em;}
+.display-xl-ar{font-family:var(--font-body);font-size:56px;line-height:1.2;font-weight:800;}
+.heading-1-ar{font-family:var(--font-body);font-size:42px;line-height:1.25;font-weight:800;}
+.heading-2-ar{font-family:var(--font-body);font-size:30px;line-height:1.3;font-weight:800;}
+.heading-3-ar{font-family:var(--font-body);font-size:22px;line-height:1.4;font-weight:800;}
+.label-ar{font-family:var(--font-body);font-size:14px;line-height:1.2;font-weight:800;}
+.lead{font-family:var(--font-body);font-size:18px;line-height:1.6;font-weight:400;}
+.body{font-family:var(--font-body);font-size:16px;line-height:1.7;font-weight:400;}
+.body-sm{font-family:var(--font-body);font-size:15px;line-height:1.6;font-weight:400;}
+.caption{font-family:var(--font-body);font-size:13px;line-height:1.5;font-weight:600;}
+.label{font-family:var(--font-body);font-size:15px;line-height:1.3;font-weight:600;}
+.button{font-family:var(--font-body);font-size:16px;line-height:1.1;font-weight:800;}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="marketing">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIVIT Group website: كل الصفحات</title>
+<meta name="claude:search" content="Design review board for the VIVIT Group website, all five batches: the elevator intro, the group lobby, the VIVIT-MARKETING, VIVIT-TECHNOLOGY and VIVIT-HOSPITALITY homes, the serviced-apartments page, the About page, the Marketing services, service detail, work and case-study pages, the ERP solution page, Tech work, the Hospitality owners page, the Contact page, the Insights list, an article, Privacy and Terms, and the 404 page, each shown live at desktop and phone width in Arabic and English, with buttons to show states like the mobile menu, video lightbox, form errors and loading. Arabic-first editorial UI on cream paper with VIVIT red. Also called a UI mockup board or page review.">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css">
+<style>
+body{background:var(--paper-sunk)}
+.top{background:var(--paper);border-bottom:1px solid var(--line);padding:32px 40px;display:grid;gap:12px}
+.top h1{margin:0;font:900 40px/1.2 var(--font-body)}
+.top p{margin:0;color:var(--ink-muted);max-width:70ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.pg{padding:40px;display:grid;gap:20px;border-bottom:1px solid var(--line)}
+.pg__head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.pg__head h2{margin:0;font:900 30px/1.2 var(--font-body)}
+.ids{display:flex;flex-wrap:wrap;gap:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .v-cap{font:800 12px/1 var(--font-display);letter-spacing:.08em;color:var(--ink-muted);direction:ltr}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.fr{display:grid;gap:8px}
+.fr small{font:700 13px/1 var(--font-display);color:var(--ink-muted);direction:ltr;text-align:start}
+.vp{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow-md)}
+.vp iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:var(--paper)}
+.note{background:var(--paper-raised);border:1px solid var(--line);border-radius:2px;padding:16px 20px;font-size:15px;color:var(--ink-muted)}
+.note b{color:var(--ink)}
+.site{position:fixed;inset:0;z-index:1000;background:#1d1b19;display:none;grid-template-rows:auto 1fr}
+.site.on{display:grid}
+.site__bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;background:#1d1b19;color:#f6f0e4}
+.site__bar b{font:800 15px/1.2 var(--font-body)}
+.site__bar .v-seg{background:#3a3633}.site__bar .v-seg button{color:#f6f0e4}.site__bar .v-seg button[aria-pressed=true]{color:var(--ink)}
+.site__stage{display:grid;place-items:center;overflow:auto;padding:0}
+.site__stage iframe{border:0;background:#fff;width:100%;height:100%}
+.site.phone .site__stage{padding:16px}.site.phone .site__stage iframe{width:390px;height:min(844px,calc(100dvh - 100px));border-radius:24px;box-shadow:0 0 0 8px #000}
+@media (max-width:700px){.site__bar{padding:8px 10px;gap:8px}.site__bar>b,.site__bar .v-seg{display:none}.site__bar>div{width:100%;justify-content:space-between}.site.phone .site__stage{padding:0}.site.phone .site__stage iframe{width:100%;height:100%;border-radius:0;box-shadow:none}}
+.openSite{justify-self:start}
+@media(max-width:900px){.frames{grid-template-columns:1fr}.pg,.top{padding:24px 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+<span class="v-eyebrow">VIVIT Group website · Phase 5 · معتمد</span>
+<h1>الموقع بقى أسانسير وتلات أدوار بس</h1>
+<p><b>التعديل الجديد:</b> كل دور مقفول على شركته، بقايمته ومقالاته وفوتره. التنقل بين الأدوار من زرار "الأسانسير" اللي فوق في كل صفحة، أو من الفوتر، والأبواب بتتقفل وتتفتح وإنت بتنقل. أول صفحة بقت أسانسير واقف فيه "مرحبا بكم في VIVIT Group" والتلات أدوار، ودور VIVIT Group اتشال. الصفحات دي حقيقية وشغالة، مبنية بالـ design system بس. اسكرول جوه كل شاشة، وبدّل بين العربي والإنجليزي، وجرّب الحالات (القايمة، الفيديو، أخطاء الفورم، التحميل). الصور من مكتبة v11 الـ photoreal، وصور الشقق حقيقية من شقق مراد، والفيديوهات مؤقتة من ريلز العملاء.</p>
+<button class="v-btn v-btn--lg openSite" type="button" id="openSite">افتح الموقع كامل وجرّبه</button>
+<nav class="jump" aria-label="الصفحات"><a class="v-tag" href="#p-tins">مقالات Tech</a><a class="v-tag" href="#p-tart">مقال Tech</a><a class="v-tag" href="#p-ins">S-02 المقالات</a><a class="v-tag" href="#p-art">S-03 المقال</a><a class="v-tag" href="#p-legal">S-04 الخصوصية</a><a class="v-tag" href="#p-404">S-05 404</a><a class="v-tag" href="#p-sol">T-02 ERP</a><a class="v-tag" href="#p-tw">T-03 شغل Tech</a><a class="v-tag" href="#p-own">H-02 للملاك</a><a class="v-tag" href="#p-svcs">M-02 الخدمات</a><a class="v-tag" href="#p-svc">M-03 صفحة خدمة</a><a class="v-tag" href="#p-work">M-04 شغلنا</a><a class="v-tag" href="#p-case">M-05 Case study</a><a class="v-tag" href="#p-tech">T-01 Technology</a><a class="v-tag" href="#p-hosp">H-01 Hospitality</a><a class="v-tag" href="#p-units">H-03 الشقق</a><a class="v-tag" href="#p-lobby">G-01 الترحيب</a><a class="v-tag" href="#p-mkt">M-01 Marketing</a><a class="v-tag" href="#p-status">التقدّم</a></nav>
+</header>
+<main id="pages"></main>
+<section class="pg" id="p-status">
+<div class="pg__head"><h2>التقدّم في المرحلة 4</h2></div>
+<div class="v-tablewrap"><table class="v-table"><thead><tr><th>الصفحة</th><th>الـ flow</th><th>المتطلبات</th><th>الحالة</th></tr></thead><tbody id="status"></tbody></table></div>
+<div class="note"><b>مش متراجع لسه:</b> ما قدرتش أفتح الصفحات في متصفح بنفسي، فالمسافات والأحجام على الشاشات محتاجة عينك. ده أول حاجة في فحص المرحلة 5. الـ contrast محسوب بالأرقام بس.</div>
+</section>
+<script>
+{
+ const P=[
+ {id:'p-tins',code:'T-04',name:'مقالات Technology',file:'pages/tech-insights.html',ids:['R2','R4','R6'],base:'',
+  note:'<b>جديدة:</b> المقالات اتقسمت على الأدوار. دور Tech فيه مقالاته بس (CRM وERP وAI agents والـ chatbots وتكلفة المواقع)، بالعناوين الحقيقية من الموقع الحالي.',
+  states:[['عادي',''],['بحث عن ERP','search'],['فلتر Compare','f_compare']]},
+ {id:'p-tart',code:'T-05',name:'مقال Technology (CRM vs ERP)',file:'pages/tech-article.html',ids:['R2','R4','R9'],base:'',
+  note:'<b>جديدة:</b> نفس template المقال بثيم Tech، والنص من مقال CRM vs ERP الحقيقي. زرار المقال بيفتح "اطلب استشارة".',
+  states:[['عادي',''],['طلب الاستشارة مفتوح','meeting']]},
+ {id:'p-ins',code:'S-02',name:'المقالات (Insights · Guides · Compare)',file:'pages/insights.html',ids:['R4','R6'],base:'',
+  note:'<b>المحتوى حقيقي:</b> الـ 12 عنوان من الـ guides والـ insights والـ compare اللي على الموقع دلوقتي، بالعربي والإنجليزي. فوق مقال مميز، وبعده بحث وفلاتر (النوع وMarketing وTech)، وزرار "اعرض أكتر"، وصفحات القطاعات العشرة اللي على الموقع. الصور من مكتبة الـ photoreal.',
+  states:[['عادي',''],['بحث عن ERP','search'],['بحث من غير نتايج','noresults'],['فلتر Compare','f_compare'],['بيحمّل مقالات أكتر','loadingmore']]},
+ {id:'p-art',code:'S-03',name:'صفحة مقال (ATL vs BTL)',file:'pages/article.html',ids:['R4','R6','R9'],base:'',
+  note:'<b>ده template:</b> النص من مقال ATL vs BTL الحقيقي على الموقع. فيه شريط قراءة فوق، وفهرس جنب المقال بيعلّم الجزء اللي إنت فيه، والخلاصة، والأسئلة، وزرار meeting جوه المقال، ومقالات قريبة. سطر عرض النص حوالي 70 حرف علشان القراية تبقى مريحة.',
+  states:[['عادي',''],['طلب meeting مفتوح','meeting'],['القايمة على الموبايل','drawer']]},
+ {id:'p-legal',code:'S-04',name:'الخصوصية والشروط',file:'pages/legal.html',ids:['R1'],base:'',
+  note:'<b>مسودة:</b> صفحة واحدة بزرار بين الخصوصية والشروط، وفهرس جانبي. النص شكل بس ومتعلّم عليه إنه محتاج مراجعة محامي قبل النشر. الشروط بتقول إن مفيش أسعار على الموقع وإن طلب مواعيد الشقة مش حجز.',
+  states:[['الخصوصية',''],['الشروط','terms']]},
+ {id:'p-404',code:'S-05',name:'404 (الدور مش موجود)',file:'pages/404.html',ids:['R3','R4'],base:'',
+  note:'<b>الفكرة:</b> شاشة الأسانسير مكتوب عليها 404، وجملة "الدور ده مش موجود". الزائر يختار دور من التلاتة، أو يرجع للوبي، أو يدوّر في المقالات.',
+  states:[['عادي',''],['القايمة على الموبايل','drawer']]},
+ {id:'p-sol',code:'T-02',name:'صفحة حل (ERP)',file:'pages/solution.html',ids:['R1','R2','R4','R6'],base:'',
+  note:'<b>ده template</b> لكل حلول Tech (ERP، CRM، مواقع، تطبيقات، AI). الترتيب: هيرو، المشكلة، الـ modules الستة، 5 خطوات، أسئلة، شريط استشارة. كل زراير الصفحة بتفتح "اطلب استشارة" في modal فيه اختيار نوع الحل. سؤال التكلفة بيقول إنها بتتحدد بعد الاستشارة.',
+  states:[['عادي',''],['سؤال مفتوح','faq'],['طلب الاستشارة مفتوح','meeting'],['الطلب فيه أخطاء','meetingerror'],['الطلب اتبعت','meetingok']]},
+ {id:'p-tw',code:'T-03',name:'شغل Technology',file:'pages/tech-work.html',ids:['R2','R6','R7'],base:'',
+  note:'<b>المشاريع:</b> UI/UX لمتجر TNG، وموقع بن صديق، وتطبيق وموقع طبق عامر، وموقع Rose Gold، وموقع VIVIT نفسه. كل كارت بيفتح panel بتفاصيل المشروع. <b>الأغلفة مؤقتة</b> من صور Tech ومتعلّم عليها، محتاج سكرينات المشاريع الحقيقية. فلتر ERP / CRM فاضي لحد ما يبقى فيه مشروع نعرضه.',
+  states:[['عادي',''],['مشروع مفتوح','proj'],['فلتر ERP (فاضي)','f_erp'],['طلب الاستشارة مفتوح','meeting']]},
+ {id:'p-own',code:'H-02',name:'لأصحاب الوحدات',file:'pages/owners.html',ids:['R1','R2','R6','R9'],base:'',
+  note:'<b>الترتيب:</b> هيرو "وحدتك بتشتغل، وإنت مرتاح"، 6 خدمات بصور، خطوات من المفتاح لأول حجز جنب شكل التقرير الشهري، أسئلة الملاك، وطلب زيارة في modal (المنطقة، نوع الوحدة، العدد). <b>من غير أسعار:</b> سؤال "بتاخدوا كام" بيقول نسبة من الإيراد بتتحدد بعد المعاينة، من غير ما يذكر الرقم. التقرير شكل بس من غير أرقام.',
+  states:[['عادي',''],['سؤال مفتوح','faq'],['طلب زيارة مفتوح','meeting'],['الطلب فيه أخطاء','meetingerror'],['الطلب اتبعت','meetingok']]},
+ {id:'p-svcs',code:'M-02',name:'كل خدمات Marketing',file:'pages/services.html',ids:['R1','R2','R4','R6'],base:'',
+  note:'<b>الفكرة:</b> 12 خدمة، كل واحدة بصورتها من سلسلة الأيقونات الـ photoreal على المخمل الأحمر (MKT-33)، وفلاتر حسب النوع. كل كارت بيفتح صفحة الخدمة. بعدها شريط كحلي "مش عارف تبدأ منين؟" بيفتح طلب meeting. على الموبايل الكروت 2 جنب بعض والوصف بيختفي.',
+  states:[['عادي',''],['فلتر Events','f_events'],['طلب meeting مفتوح','meeting'],['القايمة على الموبايل','drawer']]},
+ {id:'p-svc',code:'M-03',name:'صفحة خدمة (Performance marketing)',file:'pages/service.html',ids:['R1','R4','R6','R9'],base:'',
+  note:'<b>ده template:</b> كل خدمة هتاخد نفس الشكل. الترتيب: هيرو بطبقات، لمين، هتاخد إيه، 4 خطوات، شغل مرتبط بريلز حقيقية، أسئلة، شريط احجز. مفيش فورم في الصفحة؛ كل أزرار "احجز meeting" بتفتح modal صغير. سؤال الميزانية بيتقال فيه إنها بتتحدد بعد أول meeting، من غير أرقام.',
+  states:[['عادي',''],['سؤال مفتوح','faq'],['طلب meeting مفتوح','meeting'],['الطلب فيه أخطاء','meetingerror'],['الطلب اتبعت','meetingok']]},
+ {id:'p-work',code:'M-04',name:'شغلنا',file:'pages/work.html',ids:['R2','R6','R7'],base:'',
+  note:'<b>الترتيب:</b> case study مميّز فوق، وبعده كل الشغل بفلاتر: 8 ريلز حقيقية بتشتغل، و6 مشاريع لعملاء تانيين. <b>المشاريع الستة صورها مؤقتة</b> (عليها علامة "صورة مؤقتة")، محتاج أغلفتها الحقيقية من Behance. فلتر Activations فاضي لحد ما نحط شغل events.',
+  states:[['عادي',''],['فلتر Video','f_video'],['فلتر Activations (فاضي)','f_events'],['بيحمّل','workloading'],['فيديو مفتوح','lightbox'],['القايمة على الموبايل','drawer']]},
+ {id:'p-case',code:'M-05',name:'Case study (Oura Shutter)',file:'pages/case.html',ids:['R4','R6','R9'],base:'',
+  note:'<b>ده template:</b> العميل والمجال والخدمات فوق، ريل كبير جنب المشكلة والفكرة، اللي عملناه، النتيجة بأرقام كبيرة، الريلز، الـ case الجاي. <b>الأرقام مثال</b> ومتعلّم عليها في الصفحة نفسها، لحد ما تبعتلي أرقام Oura الحقيقية من التقرير.',
+  states:[['عادي',''],['فيديو مفتوح','lightbox'],['طلب meeting مفتوح','meeting']]},
+ {id:'p-tech',code:'T-01',name:'VIVIT-TECHNOLOGY الرئيسية',file:'pages/tech.html',ids:['R1','R2','R4','R5','R6','R9'],base:'',
+  note:'<b>الترتيب:</b> هيرو بطبقات (صورة شاشة وتروس، ودايرة فيها معالج)، أربع خدمات أساسية في صفوف صورة ونص (مواقع، تطبيقات، ERP وCRM، AI assistants)، شريط بالتاجلاين، 6 خدمات تانية، 4 خطوات، الفورم وفيها VIVIT-TECHNOLOGY مختارة. <b>اللوجو:</b> حروفه بيضا، فحطيته على لوح كحلي صغير في الـ nav. مفيش قسم شغل لأن معنديش مشاريع Tech حقيقية أعرضها؛ لو عندك ابعتهالي.',
+  states:[['عادي',''],['القايمة على الموبايل','drawer'],['الفورم فيه أخطاء','formerror'],['الطلب اتبعت','formok']]},
+ {id:'p-hosp',code:'H-01',name:'VIVIT-HOSPITALITY الرئيسية',file:'pages/hospitality.html',ids:['R1','R2','R4','R5','R6','R9'],base:'',
+  note:'<b>الفكرة:</b> صفحة واحدة لجمهورين. زرار "أنا ضيف / عندي وحدة" بيبدّل المحتوى: الضيف بيشوف الشقتين الحقيقيتين ويطلب مواعيد، والمالك بيشوف إزاي بندير وحدته في 4 خطوات ويطلب زيارة. <b>من غير أسعار:</b> الضيف بيطلب مواعيده وبيجيله السعر على WhatsApp.',
+  states:[['ضيف',''],['صاحب وحدة','owner'],['تفاصيل شقة مفتوحة','unit'],['القايمة على الموبايل','drawer'],['الفورم فيه أخطاء','formerror']]},
+ {id:'p-units',code:'H-03',name:'الشقق (وحدات حقيقية)',file:'pages/units.html',ids:['R1','R6','R7','R9'],base:'',
+  note:'<b>الشقق:</b> شقتين حقيقيتين في الدور الـ 12 بالجيزة، بصورهم الحقيقية، والعنوان بالمنطقة بس. اضغط على شقة يفتح panel فيه معرض صور وتفاصيل وطلب مواعيد. <b>الشيخ زايد:</b> لسه مفيش صور، فالفلتر بيوري empty state بيقول إنها قريب.',
+  states:[['عادي',''],['تفاصيل شقة مفتوحة','unit'],['طلب المواعيد فيه أخطاء','bookerror'],['الطلب اتبعت','bookok'],['فلتر الشيخ زايد (فاضي)','zayed'],['القايمة على الموبايل','drawer']]},
+ {id:'p-lobby',code:'G-01',name:'صفحة الترحيب (الأسانسير)',file:'pages/lobby.html',ids:['R3','R8'],base:'',
+  note:'<b>الفكرة:</b> الصفحة الأولى واقفة، مفيش نزول ولا طلوع. أبواب الأسانسير بتتفتح، وجوّه "مرحبا بكم في VIVIT Group" والتلات أدوار مكتوبين في النص: 01 Marketing و02 Technology و03 Hospitality. الزائر لازم يختار دور، والأبواب بتتقفل وتوديه. دور VIVIT Group (اللوبي وعنّا وكلّمنا) اتشال.',
+  states:[['عادي','']]},
+ {id:'p-mkt',code:'M-01',name:'VIVIT-MARKETING الرئيسية',file:'pages/marketing.html',ids:['R1','R2','R4','R5','R6','R9'],base:'',
+  note:'<b>الترتيب:</b> هيرو بطبقات (بلوك أحمر وصورة ومكبّر صوت طالع برّه)، 12 خدمة من غير أسعار، شريط صورة بالتاجلاين، 4 خطوات، شغلنا بفلاتر وريلز بتشتغل، العملاء، الفورم. جرّب فلتر Branding تشوف الـ empty state.',
+  states:[['عادي',''],['الشغل بيحمّل','workloading'],['مفيش شغل','workempty'],['القايمة على الموبايل','drawer'],['فيديو مفتوح','lightbox'],['الفورم فيه أخطاء','formerror'],['الطلب اتبعت','formok']]}
+];
+P.forEach(p=>{if(p.code!=='G-01')p.states.push(['الأسانسير مفتوح',(p.base?p.base+'-':'')+'lift'],['وصول بالأسانسير',(p.base?p.base+'-':'')+'arrive'])});
+const ST=[['G-01 صفحة الترحيب (الأسانسير)','Entry','R3, R8','جديدة'],['M-01 Marketing الرئيسية','Marketing','R1, R2, R4, R6, R9','اتعتمدت'],['M-02 الخدمات','Marketing','R1, R2, R6','اتعتمدت'],['M-03 صفحة خدمة','Marketing','R1, R9','اتعتمدت'],['M-04 شغلنا','Marketing','R6, R7','اتعتمدت'],['M-05 Case study','Marketing','R6','اتعتمدت'],['T-01 Technology الرئيسية','Technology','R1, R2, R6','اتعتمدت'],['T-02 صفحة حل (ERP)','Technology','R1, R2','اتعتمدت'],['T-03 شغل Tech','Technology','R6, R7','اتعتمدت'],['H-01 Hospitality الرئيسية','Hospitality','R1, R2, R6','اتعتمدت'],['H-02 للملاك','Hospitality','R1, R9','اتعتمدت'],['H-03 الشقق','Hospitality','R1, R6, R7','اتعتمدت'],['S-02 مقالات Marketing','Marketing','R4, R6','اتعتمدت'],['T-04 مقالات Tech','Technology','R4, R6','اتعتمدت'],['T-05 مقال Tech','Technology','R4, R9','اتعتمدت'],['S-03 المقال','مشتركة','R4, R9','اتعتمدت'],['S-04 الخصوصية والشروط','مشتركة','R1','اتعتمدت'],['S-05 404','مشتركة','R3, R4','اتعتمدت']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('status').innerHTML=ST.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td dir="ltr" style="text-align:end">${esc(r[2])}</td><td><span class="v-badge ${r[3]==='لسه'||r[3]==='الدفعة 5'?'':r[3]==='اتعتمدت'?'v-badge--success':'v-badge--warning'}">${esc(r[3])}</span></td></tr>`).join('');
+const main=document.getElementById('pages');
+main.innerHTML=P.map(p=>`<section class="pg" id="${p.id}">
+<div class="pg__head"><h2>${p.code} · ${p.name}</h2><div class="ids">${p.ids.map(i=>`<span class="v-badge v-badge--brand">${i}</span>`).join('')}</div></div>
+<div class="ctl"><span class="v-cap">LANGUAGE</span><div class="v-seg" role="group" aria-label="اللغة"><button type="button" aria-pressed="true" data-lang="ar">عربي</button><button type="button" aria-pressed="false" data-lang="en">English</button></div></div>
+<div class="ctl"><span class="v-cap">STATE</span>${p.states.map((s,i)=>`<button class="v-tag" type="button" data-st="${s[1]}" aria-pressed="${i===0}">${s[0]}</button>`).join('')}</div>
+<div class="frames"><div class="fr"><small>Desktop · 1440 × 900</small><div class="vp" data-w="1440" data-h="900"></div></div><div class="fr"><small>Phone · 390 × 844</small><div class="vp" data-w="390" data-h="844"></div></div></div>
+<div class="note">${p.note}</div></section>`).join('');
+function render(sec,p){
+  const lang=sec.querySelector('[data-lang][aria-pressed=true]').dataset.lang;
+  const st=sec.querySelector('[data-st][aria-pressed=true]').dataset.st;
+  const flags=[lang==='en'?'en':'ar',st].filter(Boolean).join('-');
+  sec.querySelectorAll('.vp').forEach(vp=>{
+    const w=+vp.dataset.w,h=+vp.dataset.h,sc=Math.min(1,vp.parentNode.clientWidth/w);
+    vp.style.width=(w*sc)+'px';vp.style.height=(h*sc)+'px';
+    vp.innerHTML='';const f=document.createElement('iframe');
+    f.width=w;f.height=h;f.style.transform=`scale(${sc})`;f.title=p.name+' '+w;f.loading='lazy';
+    f.src=p.file+(flags?'#'+flags:'');vp.appendChild(f);
+  });
+}
+P.forEach(p=>{
+  const sec=document.getElementById(p.id);
+  sec.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{sec.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));render(sec,p)}));
+  sec.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{sec.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));render(sec,p)}));
+  render(sec,p);
+});
+let tm,lw=main.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(main.clientWidth-lw)<8)return;lw=main.clientWidth;clearTimeout(tm);tm=setTimeout(()=>P.forEach(p=>render(document.getElementById(p.id),p)),250)});ro.observe(main);
+}
+</script>
+<div class="site" id="site" role="dialog" aria-modal="true" aria-label="الموقع كامل"><div class="site__bar"><b>موقع VIVIT Group: ابدأ من الأسانسير واتنقل زي الزائر</b><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="v-seg" role="group" aria-label="الشاشة"><button type="button" data-dev="desk" aria-pressed="true">كمبيوتر</button><button type="button" data-dev="phone" aria-pressed="false">موبايل</button></div><button class="v-btn v-btn--sm v-btn--secondary" type="button" id="siteHome">ارجع للأسانسير</button><button class="v-btn v-btn--sm" type="button" id="closeSite">اقفل</button></div></div><div class="site__stage"><iframe id="siteFrame" title="موقع VIVIT Group" src="about:blank"></iframe></div></div>
+<script>
+{const st=document.getElementById('site'),fr=document.getElementById('siteFrame');
+const go=()=>{try{sessionStorage.removeItem('vv-intro')}catch(e){}fr.src='pages/lobby.html?r='+Date.now()};
+document.getElementById('openSite').addEventListener('click',()=>{st.classList.add('on');document.body.style.overflow='hidden';go()});
+document.getElementById('siteHome').addEventListener('click',go);
+document.getElementById('closeSite').addEventListener('click',()=>{st.classList.remove('on');document.body.style.overflow='';fr.src='about:blank'});
+st.querySelectorAll('[data-dev]').forEach(b=>b.addEventListener('click',()=>{st.querySelectorAll('[data-dev]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.classList.toggle('phone',b.dataset.dev==='phone')}));
+if(location.hash==='#site')document.getElementById('openSite').click();}
+</script>
+</body>
+</html>
