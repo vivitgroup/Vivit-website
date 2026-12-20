@@ -766,7 +766,7 @@ html.screen-on .hpin__sticky{padding-block:var(--space-12)}
  --space-sec:clamp(72px,9vw,136px);
 }
 @media (min-width:1280px){:root{--gutter-desktop:64px}}
-/* one font everywhere: Cairo, for Arabic and English; only the size and weight change with importance */
+/* one font everywhere: Readex Pro, for Arabic and English; only the size and weight change with importance */
 :is(h1,h2,h3,.v-h,.v-card__title,.door b,.coc b,.unit>b,.tcard>b,.acard>b,.cway b,.cpath b,.hpanel b,.feature__txt b,.chapter b,.takeaway b,.report__title,.steps b,.letter b,.split__txt h3,.show__txt h3,.show__eb,.asec h2,.faqh,.udetail__head h2,.proj__body h2,.intro__title,.band__txt p,.nextcase b,.fbtn b,.gallery__cap b){font-family:var(--font-body);letter-spacing:0;line-height:1.3}
 [dir=rtl] :is(h1,h2,h3,.v-h,.v-card__title,.door b,.coc b,.unit>b,.tcard>b,.acard>b,.cway b,.cpath b,.hpanel b,.feature__txt b,.chapter b,.takeaway b,.report__title,.steps b,.letter b,.split__txt h3,.show__txt h3,.show__eb,.asec h2,.faqh,.udetail__head h2,.proj__body h2,.intro__title,.band__txt p,.nextcase b,.fbtn b,.gallery__cap b){font-family:var(--font-body);letter-spacing:0;line-height:1.4}
 [dir=rtl] [lang=en]{font-family:var(--font-body)!important}
