@@ -855,3 +855,37 @@ body.is-landing{margin:0;background:radial-gradient(120% 80% at 50% 0%,#fffdf8 0
 @media (prefers-reduced-motion:reduce){.cab__doors{display:none}.cab__in>*{animation:none}}
 .lfloor__go .v-ic{width:18px;height:18px}
 [dir=rtl] .lfloor__t b{text-align:right}
+
+/* ===== Dec 20 (7): company logos in the elevator, floor numbers, group logo, data from vivit-group.com ===== */
+.lift__btn i.lift__logo{background:radial-gradient(circle at 35% 30%,#fff,#e6e0d6)}
+.lift__logo img,.lfloor__logo img{width:64%;height:64%;object-fit:contain;display:block;pointer-events:none}
+.lift__btn span.lift__n{display:grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:10px;background:#151515;box-shadow:inset 0 0 0 1px #000;font:800 17px/1 var(--font-display);letter-spacing:.06em;color:var(--c-lcd-red);text-shadow:0 0 8px rgba(255,77,77,.55)}
+.lfloor i.lfloor__logo{background:#fff}
+.lfloor:hover i.lfloor__logo,.lfloor:focus-visible i.lfloor__logo{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 18px 2px var(--fc)}
+.lfloor__n{display:grid;place-items:center;min-width:52px;height:40px;padding:0 10px;border-radius:12px;background:#151515;box-shadow:inset 0 0 0 1px #000,inset 0 2px 5px rgba(0,0,0,.6);font:800 19px/1 var(--font-display);letter-spacing:.06em;color:var(--c-lcd-red);text-shadow:0 0 8px rgba(255,77,77,.55);transition:box-shadow .25s}
+.lfloor:hover .lfloor__n,.lfloor:focus-visible .lfloor__n{box-shadow:inset 0 0 0 1px #000,0 0 0 2px var(--fc)}
+.lfloor__t b{font-size:clamp(15px,1.35vw,19px);letter-spacing:.02em}
+.lhead__logo{height:40px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding-block:clamp(8px,2vw,24px) clamp(56px,6vw,88px)}
+.nums .stat b{font-size:clamp(30px,3.2vw,44px)}
+.nums .stat:last-child b{font-size:clamp(18px,1.7vw,24px);line-height:1.6;letter-spacing:.04em}
+.svcmore{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.svcmore b{font:800 15px/1 var(--font-display);margin-inline-end:6px}
+.svcmore span{padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);font-size:14px;line-height:1.2;background:var(--paper-raised)}
+.fsoc{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:14px}
+.fsoc a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums .stat:last-child{grid-column:1/-1}
+  .lfloor__n{min-width:44px;height:34px;font-size:16px;border-radius:10px}
+  .lhead__logo{height:32px}
+}
+@media (max-height:600px){.lfloor__n{display:none}}
+.cab__floors{grid-template-columns:1fr;max-width:600px;gap:12px}
+.lfloor{padding:16px 20px}
+@media (max-width:860px){
+  .cab__in{padding:18px 12px}
+  .lfloor{padding:12px;gap:12px}
+  .lfloor__t b{font-size:14px;letter-spacing:.01em}
+}
+@media (max-height:600px){.cab__floors{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.lfloor__t b{font-size:13px}}
