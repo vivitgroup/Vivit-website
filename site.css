@@ -1030,3 +1030,25 @@ html.screen-on .wdsite__n{font-size:clamp(44px,4.4vw,64px)}
 html.screen-on .wdsite__txt{gap:10px}
 html.screen-on .wdsite p{line-height:1.7}
 @media (max-width:1023px){html.screen-on .wdsite__art img{max-height:42vh}}
+/* Tech floor colours follow the VIVIT-TECHNOLOGY logo: sky blue and white on black */
+.wd{--wd-red:#38BDF8;--wd-red-d:#7DD3FC;--wd-yel:#7DD3FC;--wd-navy:#0C4A6E;--wd-cream:#EEF4F8}
+.wdbtn{color:#04121c}
+.wdbtn:hover{color:#04121c}
+.wd-hero:before{background:radial-gradient(circle,rgba(56,189,248,.16),transparent 62%)}
+.wd-points li:before{box-shadow:0 0 0 3px rgba(125,211,252,.22)}
+.wd-steps span{color:#0369A1}
+.wd-steps,.wd-steps li{border-color:#cfdde7!important}
+.wd-head p,.wd-steps p{color:#4b5560}
+.wdsite__n--b{-webkit-text-stroke-color:#0EA5E9}.wdsite__n--r{-webkit-text-stroke-color:#fff}
+.wddots i:nth-child(1){background:#0C4A6E}.wddots i:nth-child(2){background:#38BDF8}.wddots i:nth-child(3){background:#E0F2FE}
+.wdsite__loc .v-ic{color:#38BDF8}
+.wd-cta-band{background:#38BDF8;color:#04121c}
+.wd-cta-band h2{color:#04121c}
+.wd-cta-band .wd-eb{color:#0C4A6E}
+.wd-cta-band p{color:rgba(4,18,28,.82)}
+.wd-bigv{color:rgba(4,18,28,.09)}
+.wdbtn--w{background:#04121c;color:#fff}.wdbtn--w:hover{background:#0C4A6E;color:#fff}
+.wdbtn--o{color:#04121c;border-color:rgba(4,18,28,.65)}.wdbtn--o:hover{background:rgba(4,18,28,.08);color:#04121c}
+.slide:has(>.wd-cream){background:#EEF4F8}
+.slide:has(>.wd-cta-band){background:#38BDF8}
+.wd-cta-band .wdbtn:focus-visible{outline-color:#04121c}
