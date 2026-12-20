@@ -1202,3 +1202,31 @@ html.screen-on .mh-art img{max-height:calc(var(--vvh,100vh) - var(--navh,72px) -
 .mh h1{font-size:clamp(44px,6vw,88px)}
 
 .mh-four h3 span{display:inline;width:auto;height:auto;background:none;border-radius:0}
+/* ===== Dec 20 (11): Tech floor on white, logo on white ===== */
+[data-theme="tech"]{--paper:#FFFFFF;--paper-sunk:#F5F9FC}
+[data-theme="tech"] .v-nav{background:#fff}
+html.screen-on[data-theme="tech"] body{background:#EAF1F6}
+html.screen-on[data-theme="tech"] main{box-shadow:0 0 0 1px rgba(11,18,32,.08),0 24px 60px -30px rgba(11,18,32,.35)}
+.wd-dark,.wd-cream,.wd-cta-band{background:#fff;background-image:none;color:#0B1220}
+.slide:has(>.wd-dark),.slide:has(>.wd-cream),.slide:has(>.wd-cta-band){background:#fff}
+.wd-cream{border-block:1px solid #E3EEF6}
+.wd h1,.wd-head--dark h2,.wd-cta-band h2,.wdsite h3{color:#0B1220}
+.wd-hero:before{background:radial-gradient(circle,rgba(56,189,248,.14),transparent 62%)}
+.wd-hero .v-crumbs,.wd-hero .v-crumbs a{color:#4A5B6B}
+.wd .wd-eb{color:#0369A1}
+.wd-lead,.wdsite p,.wd-head--dark p,.wd-cta-band p{color:#4A5B6B}
+.wd-points{color:#1A2533}
+.wdlink{color:#0B1220}.wdlink:hover{color:#0369A1}
+.wd-art__card{background:#0B1220}
+.wd-tag--w{background:#0B1220;color:#fff}
+.wdsite__loc{color:#2E3B49}
+.wdsite__lbl{color:#6B7C8C}
+.wdchips li{border-color:#CFDDE8;color:#1A2533;background:#F5F9FC}
+.wdsite__n--y{-webkit-text-stroke-color:#38BDF8}.wdsite__n--r{-webkit-text-stroke-color:#0B1220}.wdsite__n--b{-webkit-text-stroke-color:#0369A1}
+.wddots i:nth-child(3){background:#BAE6FD}
+.rail--wd .rail__bar{background:#E3EEF6}.rail--wd .rail__bar i{background:#38BDF8}
+.rail--wd .rail__btn{border-color:#9FB1C1;color:#0B1220}.rail--wd .rail__btn:hover{background:#0B1220;color:#fff}
+.wd-cta-band{border-top:1px solid #E3EEF6}
+.wd-cta-band .wd-eb{color:#0369A1}
+.wd-bigv{color:rgba(56,189,248,.14)}
+.wdbtn--o{color:#0B1220;border-color:#0B1220}
