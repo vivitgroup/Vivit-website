@@ -1230,3 +1230,29 @@ html.screen-on[data-theme="tech"] main{box-shadow:0 0 0 1px rgba(11,18,32,.08),0
 .wd-cta-band .wd-eb{color:#0369A1}
 .wd-bigv{color:rgba(56,189,248,.14)}
 .wdbtn--o{color:#0B1220;border-color:#0B1220}
+/* ===== Dec 21: ui-ux-pro-max pass ===== */
+/* images keep their own shape now that they carry width/height */
+img{height:auto}
+/* touch: no tap delay, pointer on everything that acts */
+a,button,summary,label,[role=tab],[data-open]{touch-action:manipulation}
+button,summary,[role=tab],[data-open],.lfloor,.mhround,.wdbtn,.mhbtn{cursor:pointer}
+/* body copy never below 16px */
+.wd-steps p,.mhsvc p{font-size:var(--fs-body)}
+.v-tip{font-size:15px}
+/* text contrast at 4.5:1 or more */
+.mh-eb,.mhcard__tag,.mh-art__side{color:#545868}
+.wdsite__lbl{color:#56687A}
+/* industry tags are labels, not links */
+.chip--tag{cursor:default}
+.chip--tag:hover{background:var(--paper-raised);color:var(--ink)}
+/* fewer decorative effects: no glow blobs, one radius family, one shadow scale */
+.wd-hero:before{display:none}
+.wdbtn,.wd-art__card,.wd-strip{border-radius:10px}
+.wd-tag{border-radius:6px}
+.mhbtn{box-shadow:none}
+.mhbtn:hover{box-shadow:0 10px 24px -14px rgba(177,49,38,.8)}
+/* motion: hover lifts only where a pointer can hover, and nothing moves under reduced motion */
+@media (hover:none){.mhcard__img:hover img,.pcard:hover .pcard__img img{transform:none}.mhcard__view{display:none}}
+@media (prefers-reduced-motion:reduce){.mhcard__img img,.pcard__img img,.mhbtn,.wdbtn{transition:none!important}}
+/* readable measure */
+.mh-lead,.wd-lead,.mh-about__txt p,.wdsite p{max-width:62ch}
