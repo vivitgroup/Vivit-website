@@ -352,7 +352,7 @@ if(SCREEN){
     el.scrollBy({left:d*(rtl()?-1:1)*el.clientWidth*.85,behavior:'smooth'});lock=Date.now()+520;return true};
   const sStep=(sl,d)=>{const sh=shows.find(o=>sl.contains(o.sh));if(!sh)return false;const ok=sh.step(d);if(ok)lock=Date.now()+560;return ok};
   const step=d=>{if(anim||Date.now()<lock)return;const sl=slides[cur];if(hStep(sl,d)||sStep(sl,d))return;
-    if(sl.querySelector('.pend.is-live')&&canScroll(sl,d)){sl.scrollBy({top:d*sl.clientHeight*.6,behavior:'smooth'});lock=Date.now()+450;return}go(cur+d)};
+    if(sl.querySelector('.pnd.is-live')&&canScroll(sl,d)){sl.scrollBy({top:d*sl.clientHeight*.6,behavior:'smooth'});lock=Date.now()+450;return}go(cur+d)};
   const overlay=()=>!!document.querySelector('.ov.on,.drawer.on')||root.classList.contains('intro-on');
   const canScroll=(sl,d)=>d>0?sl.scrollTop+sl.clientHeight<sl.scrollHeight-2:sl.scrollTop>2;
   // wheel: one step per gesture, so a trackpad's long glide doesn't skip sections
@@ -402,15 +402,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 // ===== Dec 21: the first two parts of each floor in one pinned section; a pendulum swings with the scroll and the copy changes at each stage (GSAP ScrollTrigger, pin + scrub) =====
 {
-const secs=[...document.querySelectorAll('[data-pend]')];
+const secs=[...document.querySelectorAll('[data-pnd]')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(secs.length&&window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
   const rtl=()=>document.documentElement.dir==='rtl',sg=()=>rtl()?-1:1,A=22;
   secs.forEach(sec=>{
-    const pin=sec.querySelector('.pend__pin'),arm=sec.querySelector('.pend__arm'),bob=sec.querySelector('.pend__bob'),sh=sec.querySelector('.pend__shadow'),
-      states=[...sec.querySelectorAll('.pend__state')],imgs=[...sec.querySelectorAll('.pend__img')],ticks=[...sec.querySelectorAll('.pend__tick')],
-      cnt=sec.querySelector('.pend__count b'),bar=sec.querySelector('.pend__bar i'),N=states.length;
+    const pin=sec.querySelector('.pnd__pin'),arm=sec.querySelector('.pnd__arm'),bob=sec.querySelector('.pnd__bob'),sh=sec.querySelector('.pnd__shadow'),
+      states=[...sec.querySelectorAll('.pnd__state')],imgs=[...sec.querySelectorAll('.pnd__img')],ticks=[...sec.querySelectorAll('.pnd__tick')],
+      cnt=sec.querySelector('.pnd__count b'),bar=sec.querySelector('.pnd__bar i'),N=states.length;
     const sc=sec.closest('.slide')||window;
     const H=()=>sc===window?innerHeight-(document.querySelector('.v-nav')?.offsetHeight||0):sc.clientHeight;
     const size=()=>sec.style.setProperty('--pend-h',H()+'px');
