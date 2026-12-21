@@ -445,3 +445,94 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
   document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,30)));
 });
 }
+
+// Dec 21: the lobby elevator opens empty, then each floor builds its own name and logo:
+// Tech from 0s and 1s flying in from far away, Marketing from social reactions rising up, Hospitality brick by brick.
+(()=>{
+  const box=document.querySelector('.landing .cab__in');if(!box)return;
+  const fls=[...box.querySelectorAll('.lfloor')];
+  if(!fls.length||typeof Path2D==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.className='lfx';cv.setAttribute('aria-hidden','true');
+  const R=document.documentElement;R.classList.add('lb-build');
+  let done=false;
+  const showAll=()=>{if(done)return;done=true;fls.forEach(f=>f.classList.add('is-on','is-built'));R.classList.add('lb-done');cv&&cv.remove()};
+  setTimeout(showAll,8000);
+  box.appendChild(cv);let W=0,H=0,dpr=1;
+  const rnd=(a,b)=>a+Math.random()*(b-a),oc=t=>1-Math.pow(1-t,3),oq=t=>1-Math.pow(1-t,4);
+  // social shapes on a unit box, centred on 0,0
+  const heart=new Path2D('M0 .42C-.5 .05-.5-.38-.25-.42-.1-.44 0-.33 0-.22 0-.33.1-.44.25-.42.5-.38.5.05 0 .42Z');
+  const play=new Path2D('M-.32-.4L.42 0-.32.4Z');
+  const bubble=new Path2D('M-.45-.32H.45V.18H-.05L-.3.42V.18H-.45Z');
+  const dot=new Path2D();dot.arc(0,0,.38,0,7);
+  const SH=[heart,heart,play,bubble,dot,'#','@'];
+  const MK=['#E0303C','#A71A25','#01204F','#E3A93B','#ff6b81'];
+  function sample(fl){
+    const B=box.getBoundingClientRect(),c=document.createElement('canvas');c.width=W;c.height=H;
+    const o=c.getContext('2d',{willReadFrequently:true});
+    const i=fl.querySelector('.lfloor__logo'),im=i&&i.querySelector('img'),b=fl.querySelector('.lfloor__t b');
+    if(i){const r=i.getBoundingClientRect(),cx=r.left-B.left+r.width/2,cy=r.top-B.top+r.height/2,lw=Math.max(2,r.width*.05);
+      o.lineWidth=lw;o.strokeStyle=getComputedStyle(i).borderTopColor;o.beginPath();o.arc(cx,cy,r.width/2-lw/2,0,7);o.stroke();
+      if(im&&im.naturalWidth){const m=im.getBoundingClientRect(),s=Math.min(m.width/im.naturalWidth,m.height/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+        o.drawImage(im,m.left-B.left+(m.width-dw)/2,m.top-B.top+(m.height-dh)/2,dw,dh)}}
+    if(b){const s=getComputedStyle(b),rg=document.createRange();rg.selectNodeContents(b);const r=rg.getBoundingClientRect();
+      o.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;o.fillStyle=s.color;o.textAlign='left';if('letterSpacing' in o)o.letterSpacing=s.letterSpacing;
+      const m=o.measureText(b.textContent),a=m.fontBoundingBoxAscent||parseFloat(s.fontSize)*.8,d=m.fontBoundingBoxDescent||parseFloat(s.fontSize)*.2;
+      o.fillText(b.textContent,r.left-B.left,r.top-B.top+(r.height-(a+d))/2+a)}
+    return o.getImageData(0,0,W,H).data}
+  function pts(data,step,thr=110){const out=[];
+    for(let y=step/2|0;y<H;y+=step)for(let x=step/2|0;x<W;x+=step){const k=(y*W+x|0)*4;if(data[k+3]>thr)out.push({tx:x,ty:y,c:`rgb(${data[k]},${data[k+1]},${data[k+2]})`})}
+    return out}
+  function build(fl,kind){
+    const small=W<700,data=sample(fl);let P=[],end=0;
+    if(kind==='tech'){
+      let st=small?3:4;P=pts(data,st);if(P.length>1500){st++;P=pts(data,st)}
+      P.forEach(p=>{const a=rnd(0,6.283),r=rnd(Math.max(W,H)*.35,Math.max(W,H)*.8);
+        Object.assign(p,{sx:p.tx+Math.cos(a)*r,sy:p.ty+Math.sin(a)*r,s0:rnd(3,5.5),d:rnd(0,650),dur:rnd(850,1250),g:Math.random()<.5?'0':'1',f:st*1.6})});
+    }else if(kind==='marketing'){
+      let st=small?4:5;P=pts(data,st);if(P.length>1100){st++;P=pts(data,st)}
+      P.forEach(p=>Object.assign(p,{sx:p.tx+rnd(-90,90),sy:H+rnd(10,80),ph:rnd(0,6.283),am:rnd(8,26),d:rnd(0,750),dur:rnd(900,1300),
+        sh:SH[Math.random()*SH.length|0],fc:MK[Math.random()*MK.length|0],u:st*1.25}));
+    }else{
+      const bw=small?6:7,bh=small?3:4;let row=0,rows=[];
+      for(let y=0;y<H;y+=bh,row++){const off=row%2?bw/2:0;
+        for(let x=-off;x<W;x+=bw){const cx=Math.round(x+bw/2),cy=Math.round(y+bh/2);if(cx<0||cx>=W)continue;const k=(cy*W+cx)*4;
+          if(data[k+3]>100){const l=rnd(-.12,.1);P.push({tx:x,ty:y,w:bw-1,h:bh-1,row,c:`rgb(${data[k]},${data[k+1]},${data[k+2]})`,l});rows.push(row)}}}
+      const r0=Math.min(...rows),r1=Math.max(...rows),rd=Math.min(45,1100/Math.max(1,r1-r0));
+      P.forEach(p=>{p.d=(r1-p.row)*rd+rnd(0,70);p.dur=440});
+    }
+    P.forEach(p=>{end=Math.max(end,p.d+p.dur)});
+    return {fl,kind,P,end}}
+  function drawTech(F,t){const n=t-F.t0;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=`700 ${F.P[0]?F.P[0].f:6}px ui-monospace,Menlo,monospace`;
+    for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oq(Math.min(q,1)),s=p.s0+(1-p.s0)*e;
+      if(q<1&&Math.random()<.06)p.g=p.g==='0'?'1':'0';
+      ctx.globalAlpha=F.a*Math.min(1,q*2.2);ctx.fillStyle=q<.92?'#38BDF8':p.c;
+      ctx.setTransform(dpr*s,0,0,dpr*s,dpr*(p.sx+(p.tx-p.sx)*e),dpr*(p.sy+(p.ty-p.sy)*e));ctx.fillText(p.g,0,0)}}
+  function drawMkt(F,t){const n=t-F.t0;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 1px system-ui,sans-serif';
+    for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1)),s=p.u*(1+.7*(1-e)),
+      x=p.sx+(p.tx-p.sx)*e+Math.sin(q*9+p.ph)*p.am*(1-e),y=p.sy+(p.ty-p.sy)*e;
+      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=q<1?p.fc:p.c;ctx.setTransform(dpr*s,0,0,dpr*s,dpr*x,dpr*y);
+      if(typeof p.sh==='string')ctx.fillText(p.sh,0,.05);else ctx.fill(p.sh)}}
+  function drawHosp(F,t){const n=t-F.t0;ctx.setTransform(dpr,0,0,dpr,0,0);
+    for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1));
+      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=p.c;const y=p.ty-38*(1-e);ctx.fillRect(p.tx,y,p.w,p.h);
+      if(p.l){ctx.fillStyle=p.l>0?'rgba(255,255,255,'+p.l*2.5+')':'rgba(0,0,0,'+(-p.l*1.6)+')';ctx.fillRect(p.tx,y,p.w,p.h)}}}
+  const DRAW={tech:drawTech,marketing:drawMkt,hospitality:drawHosp};
+  async function go(){
+    try{await Promise.race([Promise.all([document.fonts?document.fonts.ready:0,...fls.map(f=>{const im=f.querySelector('img');return im&&im.decode?im.decode().catch(()=>0):0})]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+    if(done)return;
+    const B=box.getBoundingClientRect();W=Math.ceil(B.width);H=Math.ceil(B.height);dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=W*dpr;cv.height=H*dpr;
+    let Fs;try{Fs=fls.map(f=>build(f,f.dataset.floor))}catch(e){return showAll()}
+    const T0=Math.max(performance.now()+60,1150);
+    Fs.forEach((F,i)=>{F.t0=T0+i*260;F.a=1;F.on=false;F.built=false});
+    addEventListener('resize',showAll,{once:true});
+    const tick=t=>{if(done)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);let live=false;
+      Fs.forEach((F,i)=>{if(t<F.t0){live=true;return}
+        if(!F.on){F.on=true;F.fl.classList.add('is-on')}
+        const n=t-F.t0;if(n>=F.end&&!F.built){F.built=true;F.fl.classList.add('is-built');if(i===Fs.length-1)R.classList.add('lb-done')}
+        F.a=n<F.end?1:Math.max(0,1-(n-F.end)/420);if(F.a>0){live=true;DRAW[F.kind](F,t)}});
+      ctx.globalAlpha=1;
+      if(live)requestAnimationFrame(tick);else{done=true;R.classList.add('lb-done');cv.remove()}};
+    requestAnimationFrame(tick)}
+  go()})();

@@ -1525,3 +1525,15 @@ html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color
 .pnd__pivot{display:none}
 .pnd__arm{top:calc(var(--h) * -1.6);height:calc(var(--h) * 2.6 - 86px)}
 @media (max-width:860px){.pnd__arm{height:calc(var(--h) * 2.6 - 70px)}}
+/* Dec 21 (8): lobby opens empty, then each floor builds its name and logo (tech bits, social reactions, bricks) */
+.lfx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.lb-build .cab__floors{animation:none}
+.lb-build .lfloor{opacity:0;transition:opacity .45s ease}
+.lb-build .lfloor.is-on{opacity:1}
+.lb-build .lfloor>*{opacity:0;transition:opacity .45s ease}
+.lb-build .lfloor.is-built>*{opacity:1}
+.lb-build .lfloor::after{opacity:0;transition:opacity .45s ease}
+.lb-build .lfloor.is-built::after{opacity:1}
+.lb-build .cab__h,.lb-build .cab__lead{animation:none;opacity:0}
+.lb-build.lb-done .cab__h{animation:cabUp .7s cubic-bezier(.2,.7,.2,1) both}
+.lb-build.lb-done .cab__lead{animation:cabUp .7s cubic-bezier(.2,.7,.2,1) .1s both}
