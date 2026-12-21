@@ -245,7 +245,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!lo
   if(vt||reduce||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();const sw=document.createElement('div');sw.className='swipe';document.body.append(sw);void sw.offsetWidth;sw.classList.add('in');
   try{sessionStorage.setItem('vv-swipe','1')}catch(_){}
-  setTimeout(()=>{location.href=a.href},300)});
+  setTimeout(()=>{location.href=a.href},460)});
 addEventListener('pageswap',e=>{try{if(sessionStorage.getItem('vv-arrive')==='1')e.viewTransition?.skipTransition()}catch(_){}});
 let sw0=false;try{sw0=sessionStorage.getItem('vv-swipe')==='1';sessionStorage.removeItem('vv-swipe')}catch(_){}
 if(sw0&&!reduce){const sw=document.createElement('div');sw.className='swipe cover';document.body.append(sw);requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('out');setTimeout(()=>sw.remove(),500)}))}
@@ -329,13 +329,21 @@ if(SCREEN){
   const mark=()=>{slides.forEach((sl,i)=>{const on=i===cur;sl.classList.toggle('on',on);sl.inert=!on;if(on)sl.removeAttribute('aria-hidden');else sl.setAttribute('aria-hidden','true')});
     [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.toggleAttribute('aria-current',i===cur)});count.textContent=pad(cur+1)+' / '+pad(slides.length);
     root.classList.toggle('screen-last',cur===slides.length-1)};
-  const D=720,E='cubic-bezier(.7,0,.2,1)';
+  const D=1100,E='cubic-bezier(.7,0,.2,1)',PIV='50% -55%';
   function go(j){if(anim||j===cur||j<0||j>=slides.length)return;anim=true;
     const a=slides[cur],b=slides[j],fwd=j>cur,hz=horiz(fwd?b:a),ax=hz?'X':'Y';
-    let sg=fwd?1:-1;if(hz&&rtl())sg=-sg;
+    let sg=fwd?1:-1;if(rtl())sg=-sg;
     b.scrollTop=0;b.querySelectorAll('.rv').forEach(x=>x.classList.remove('in'));b.classList.add('in');a.classList.add('out');setTimeout(()=>b.querySelectorAll('.rv').forEach((x,n)=>setTimeout(()=>x.classList.add('in'),n*70)),D*.45);
-    b.animate([{transform:`translate${ax}(${sg*100}%)`},{transform:'none'}],{duration:D,easing:E});
-    a.animate([{transform:'none',opacity:1},{transform:`translate${ax}(${-sg*30}%) scale(.9)`,opacity:.35}],{duration:D,easing:E}).finished.then(()=>{
+    // a pendulum: the new section swings in from a pivot above the screen and settles; the old one swings away into the depth
+    a.style.transformOrigin=b.style.transformOrigin=PIV;
+    const ao=a.animate([{transform:'none',opacity:1,filter:'brightness(1)'},{transform:`rotate(${-sg*20}deg) rotateY(${sg*14}deg) translateZ(-220px)`,opacity:0,filter:'brightness(.7)'}],{duration:D*.55,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'});
+    b.animate([
+      {transform:`rotate(${sg*24}deg) rotateY(${-sg*16}deg) translateZ(-140px)`,opacity:.35,offset:0,easing:'cubic-bezier(.25,.1,.25,1)'},
+      {transform:`rotate(${-sg*4.5}deg) rotateY(${sg*3}deg)`,opacity:1,offset:.5,easing:'ease-in-out'},
+      {transform:`rotate(${sg*1.8}deg) rotateY(${-sg}deg)`,opacity:1,offset:.72,easing:'ease-in-out'},
+      {transform:`rotate(${-sg*.6}deg)`,opacity:1,offset:.88,easing:'ease-in-out'},
+      {transform:'none',opacity:1,offset:1}],{duration:D}).finished.then(()=>{
+      ao.cancel();a.style.transformOrigin=b.style.transformOrigin='';
       a.classList.remove('out');b.classList.remove('in');cur=j;mark();anim=false;lock=Date.now()+180});
     dots.children[j]&&[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===j));count.textContent=pad(j+1)+' / '+pad(slides.length)}
   const hStep=(sl,d)=>{const el=sl.querySelector('.rail__track,.hpin__view');if(!el||!el.offsetParent)return false;
@@ -379,4 +387,14 @@ if(SCREEN){
   mark();document.addEventListener('vv:built',()=>{lock=Date.now()+700});
 }
 layout();
+}
+
+// ===== Dec 21: 3D tilt that follows the pointer on images and cards (mouse only) =====
+{
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.mhcard__img,.svrow__img,.wd-art__card,.unit__img,.mh-art img,.lfloor,.wdsite__art,.mh-about__img img,.v-case .reel').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');el.style.setProperty('--ry',(x*10).toFixed(2)+'deg')});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
 }

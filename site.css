@@ -1392,3 +1392,44 @@ html:not([dir=rtl]) .lfloor{--o:left}[dir=rtl] .lfloor{--o:right}
 }
 @media (prefers-reduced-motion:reduce){.xindex__go .v-ic{animation:none}.lfloor::after{transition:none}}
 @media (max-width:860px){.svrow h3{font-size:clamp(22px,6.2vw,28px)}.svrow{grid-template-columns:auto minmax(0,1fr) 84px}}
+
+/* ===== Dec 21 (3): pendulum motion in 3D ===== */
+/* inside the TV screen: each section hangs from a point above the frame and swings into place */
+html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color-mix(in srgb,var(--paper) 84%,#000)}
+.slide{backface-visibility:hidden}
+.slide.in,.slide.out{box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+/* from page to page: the new page swings in under the menu bar and settles, the old one swings away */
+::view-transition{background:#0c0d10}
+::view-transition-old(root),::view-transition-new(root){transform-origin:50% -40%}
+::view-transition-old(root){animation:pdOut .55s cubic-bezier(.55,0,.75,.4) both}
+::view-transition-new(root){animation:pdIn 1.1s linear both}
+:root[dir=rtl]::view-transition-old(root){animation-name:pdOutR}
+:root[dir=rtl]::view-transition-new(root){animation-name:pdInR}
+@keyframes pdOut{to{transform:perspective(1800px) rotate(-14deg) rotateY(10deg) translateZ(-200px);opacity:0}}
+@keyframes pdOutR{to{transform:perspective(1800px) rotate(14deg) rotateY(-10deg) translateZ(-200px);opacity:0}}
+@keyframes pdIn{
+ 0%{transform:perspective(1800px) rotate(16deg) rotateY(-12deg) translateZ(-120px);opacity:.3;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+ 50%{transform:perspective(1800px) rotate(-3.5deg) rotateY(2deg);opacity:1;animation-timing-function:ease-in-out}
+ 72%{transform:perspective(1800px) rotate(1.4deg);animation-timing-function:ease-in-out}
+ 88%{transform:perspective(1800px) rotate(-.5deg);animation-timing-function:ease-in-out}
+ 100%{transform:none;opacity:1}}
+@keyframes pdInR{
+ 0%{transform:perspective(1800px) rotate(-16deg) rotateY(12deg) translateZ(-120px);opacity:.3;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+ 50%{transform:perspective(1800px) rotate(3.5deg) rotateY(-2deg);opacity:1;animation-timing-function:ease-in-out}
+ 72%{transform:perspective(1800px) rotate(-1.4deg);animation-timing-function:ease-in-out}
+ 88%{transform:perspective(1800px) rotate(.5deg);animation-timing-function:ease-in-out}
+ 100%{transform:none;opacity:1}}
+/* browsers without page transitions: a brand panel swings across like a pendulum */
+.swipe{transform-origin:50% 0;transform:translateX(-112%) rotate(16deg)}
+[dir=rtl] .swipe{transform:translateX(112%) rotate(-16deg)}
+.swipe.in{transition:transform .46s cubic-bezier(.34,1.25,.64,1);transform:none}
+.swipe.cover{transform:none}
+.swipe.cover.out{transition:transform .5s cubic-bezier(.55,0,.75,.4);transform:translateX(112%) rotate(-16deg)}
+[dir=rtl] .swipe.cover.out{transform:translateX(-112%) rotate(16deg)}
+/* sections hinge down into place as they come into view */
+.rv{transform:perspective(1200px) rotateX(12deg) translateY(28px);transform-origin:50% 0}
+.rv.in{transform:none}
+/* images and cards tilt toward the pointer */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.lfloor.tilt:hover,.lfloor.tilt:focus-visible{transform:perspective(900px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (prefers-reduced-motion:reduce){.rv,.rv.in{transform:none}.tilt{transform:none}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
