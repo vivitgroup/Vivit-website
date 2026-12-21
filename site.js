@@ -333,7 +333,7 @@ if(SCREEN){
   function go(j){if(anim||j===cur||j<0||j>=slides.length)return;anim=true;
     const a=slides[cur],b=slides[j],fwd=j>cur,hz=horiz(fwd?b:a),ax=hz?'X':'Y';
     let sg=fwd?1:-1;if(rtl())sg=-sg;
-    b.scrollTop=fwd?0:b.scrollHeight;b.querySelectorAll('.rv').forEach(x=>x.classList.remove('in'));b.classList.add('in');a.classList.add('out');setTimeout(()=>b.querySelectorAll('.rv').forEach((x,n)=>setTimeout(()=>x.classList.add('in'),n*70)),D*.45);
+    b.scrollTop=0;b.querySelectorAll('.rv').forEach(x=>x.classList.remove('in'));b.classList.add('in');a.classList.add('out');setTimeout(()=>b.querySelectorAll('.rv').forEach((x,n)=>setTimeout(()=>x.classList.add('in'),n*70)),D*.45);
     // a pendulum: the new section swings in from a pivot above the screen and settles; the old one swings away into the depth
     a.style.transformOrigin=b.style.transformOrigin=PIV;
     const ao=a.animate([{transform:'none',opacity:1,filter:'brightness(1)'},{transform:`rotate(${-sg*20}deg) rotateY(${sg*14}deg) translateZ(-220px)`,opacity:0,filter:'brightness(.7)'}],{duration:D*.55,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'});
@@ -352,7 +352,7 @@ if(SCREEN){
     el.scrollBy({left:d*(rtl()?-1:1)*el.clientWidth*.85,behavior:'smooth'});lock=Date.now()+520;return true};
   const sStep=(sl,d)=>{const sh=shows.find(o=>sl.contains(o.sh));if(!sh)return false;const ok=sh.step(d);if(ok)lock=Date.now()+560;return ok};
   const step=d=>{if(anim||Date.now()<lock)return;const sl=slides[cur];if(hStep(sl,d)||sStep(sl,d))return;
-    if(sl.querySelector('.pnd.is-live')&&canScroll(sl,d)){sl.scrollBy({top:d*sl.clientHeight*.6,behavior:'smooth'});lock=Date.now()+450;return}go(cur+d)};
+    go(cur+d)};
   const overlay=()=>!!document.querySelector('.ov.on,.drawer.on')||root.classList.contains('intro-on');
   const canScroll=(sl,d)=>d>0?sl.scrollTop+sl.clientHeight<sl.scrollHeight-2:sl.scrollTop>2;
   // wheel: one step per gesture, so a trackpad's long glide doesn't skip sections
@@ -400,39 +400,41 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
 }
 
-// ===== Dec 21: the first two parts of each floor in one pinned section; a pendulum swings with the scroll and the copy changes at each stage (GSAP ScrollTrigger, pin + scrub) =====
+// ===== Dec 21: a pendulum as tall as the screen swings on its own; fully right shows page 1, fully left shows page 2 =====
 {
-const secs=[...document.querySelectorAll('[data-pnd]')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(secs.length&&window.gsap&&window.ScrollTrigger&&!reduce){
-  gsap.registerPlugin(ScrollTrigger);
-  const rtl=()=>document.documentElement.dir==='rtl',sg=()=>rtl()?-1:1,A=28;
-  secs.forEach(sec=>{
-    const pin=sec.querySelector('.pnd__pin'),arm=sec.querySelector('.pnd__arm'),bob=sec.querySelector('.pnd__bob'),sh=sec.querySelector('.pnd__shadow'),
-      states=[...sec.querySelectorAll('.pnd__state')],imgs=[...sec.querySelectorAll('.pnd__img')],ticks=[...sec.querySelectorAll('.pnd__tick')],
-      cnt=sec.querySelector('.pnd__count b'),bar=sec.querySelector('.pnd__bar i'),N=states.length;
-    const sc=sec.closest('.slide')||window;
-    const H=()=>sc===window?innerHeight-(document.querySelector('.v-nav')?.offsetHeight||0):sc.clientHeight;
-    const size=()=>sec.style.setProperty('--pend-h',H()+'px');
-    size();sec.classList.add('is-live');ScrollTrigger.addEventListener('refreshInit',size);
-    let cur=-1;
-    const show=i=>{if(i===cur)return;cur=i;
-      states.forEach((s,j)=>{const on=j===i;s.classList.toggle('is-on',on);s.classList.toggle('is-past',j<i);s.inert=!on});
-      imgs.forEach((m,j)=>m.classList.toggle('is-on',j===i));ticks.forEach((t,j)=>t.classList.toggle('is-on',j===i));
-      if(cnt)cnt.textContent='0'+(i+1)};
-    show(0);
-    gsap.set(bob,{xPercent:-50,yPercent:-50,transformPerspective:900});
-    gsap.set(sh,{xPercent:-50});
-    const reach=()=>arm.offsetHeight*Math.sin(A*Math.PI/180);
-    const tl=gsap.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{trigger:sec,scroller:sc,start:'top top',end:()=>'+='+Math.round(H()*(N-1)*1.1),
-      pin:pin,scrub:true,invalidateOnRefresh:true,
-      onUpdate:self=>{const p=self.progress;show(Math.min(N-1,Math.floor(p*N)));if(bar)bar.style.transform='scaleX('+p.toFixed(3)+')'}}});
-    tl.fromTo(arm,{rotation:()=>-A*sg()},{rotation:()=>A*sg(),duration:1},0)
-      .fromTo(bob,{rotationY:()=>16*sg()},{rotationY:()=>-16*sg(),duration:1},0)
-      .fromTo(sh,{x:()=>reach()*sg()},{x:()=>-reach()*sg(),duration:1},0);
-  });
-  document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>ScrollTrigger.refresh(),60)));
-  addEventListener('load',()=>ScrollTrigger.refresh());
-  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
-}
+document.querySelectorAll('[data-pnd]').forEach(sec=>{
+  if(reduce)return;
+  sec.classList.add('is-live');
+  const p1=sec.querySelector('.pnd__pg--1'),p2=sec.querySelector('.pnd__pg--2'),arm=sec.querySelector('.pnd__arm'),
+    cnt=sec.querySelector('.pnd__count b'),btn=sec.querySelector('.pnd__pause'),slide=sec.closest('.slide');
+  const T=10000;            // one full swing there and back
+  let t=0,last=0,user=false,hold=false,cur=0;
+  const size=()=>sec.style.setProperty('--pnd-h',(slide?slide.clientHeight:innerHeight-(document.querySelector('.v-nav')?.offsetHeight||0))+'px');
+  size();addEventListener('resize',size);
+  const on=()=>!document.hidden&&(!slide||slide.classList.contains('on')||slide.classList.contains('in'));
+  const page=i=>{if(i===cur)return;cur=i;if(cnt)cnt.textContent='0'+i;
+    p1.inert=i===2;p2.inert=i===1};
+  page(1);
+  const draw=()=>{
+    const W=sec.clientWidth,H=sec.clientHeight,P=H*1.6;    // the pivot hangs above the screen, so the rod crosses the whole page
+    const s=Math.cos(t/T*2*Math.PI);                       // starts fully right
+    const e=Math.sign(s)*Math.pow(Math.abs(s),.55);         // lingers a little at each end, like a real swing
+    const A=Math.atan((W/2+60)/P);                          // at each end the rod leaves the screen and one page shows whole
+    const th=A*e;                                           // > 0: the bottom of the rod is to the right
+    arm.style.transform=`rotate(${(-th).toFixed(4)}rad)`;
+    const k=Math.tan(th),x0=W/2+k*P,xb=W/2+k*(P+H);
+    p1.style.clipPath=`polygon(-2px -2px,${x0.toFixed(1)}px -2px,${xb.toFixed(1)}px ${H+2}px,-2px ${H+2}px)`;
+    p2.style.clipPath=`polygon(${x0.toFixed(1)}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb.toFixed(1)}px ${H+2}px)`;
+    if(e>.6)page(1);else if(e<-.6)page(2)};
+  const loop=now=>{requestAnimationFrame(loop);const dt=last?Math.min(64,now-last):0;last=now;
+    if(user||hold||!on())return;t+=dt;draw()};
+  draw();requestAnimationFrame(loop);
+  // pause while a link or button on the page is being used, and on request
+  sec.addEventListener('focusin',e=>{if(e.target.closest('.pnd__pg'))hold=true});
+  sec.addEventListener('focusout',()=>{hold=false});
+  sec.querySelectorAll('.pnd__pg a').forEach(a=>{a.addEventListener('pointerenter',()=>{hold=true});a.addEventListener('pointerleave',()=>{hold=false})});
+  btn&&btn.addEventListener('click',()=>{user=!user;btn.setAttribute('aria-pressed',String(user))});
+  document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,30)));
+});
 }
