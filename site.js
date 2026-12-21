@@ -479,6 +479,16 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
       o.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;o.fillStyle='#111';o.strokeStyle='#111';o.textAlign='left';if('letterSpacing' in o)o.letterSpacing=st.letterSpacing;
       const m=o.measureText(b.textContent),a=m.fontBoundingBoxAscent||fs*.8,d=m.fontBoundingBoxDescent||fs*.2,y=r.top-B.top+(r.height-(a+d))/2+a;
       o.lineWidth=fs*.05;o.lineJoin='round';o.fillText(b.textContent,r.left-B.left,y);o.strokeText(b.textContent,r.left-B.left,y)}
+    // the line under the name and the floor number box, so the whole card builds, not only the name
+    const sm=fl.querySelector('.lfloor__t small'),nb=fl.querySelector('.lfloor__n');
+    if(sm&&getComputedStyle(sm).display!=='none'){const st=getComputedStyle(sm),rg=document.createRange();rg.selectNodeContents(sm);const r=rg.getBoundingClientRect(),fs=parseFloat(st.fontSize);
+      if(r.width){o.save();o.font=`700 ${st.fontSize} ${st.fontFamily}`;o.direction=st.direction||'rtl';o.textAlign=o.direction==='rtl'?'right':'left';o.fillStyle='#111';o.strokeStyle='#111';o.lineWidth=fs*.14;o.lineJoin='round';
+        const m=o.measureText(sm.textContent),a=m.fontBoundingBoxAscent||fs*.8,d=m.fontBoundingBoxDescent||fs*.2,y=r.top-B.top+(r.height-(a+d))/2+a,x=o.direction==='rtl'?r.right-B.left:r.left-B.left;
+        o.fillText(sm.textContent.trim(),x,y);o.strokeText(sm.textContent.trim(),x,y);o.restore()}}
+    if(nb&&getComputedStyle(nb).display!=='none'){const r=nb.getBoundingClientRect(),st=getComputedStyle(nb),x=r.left-B.left,y=r.top-B.top;
+      if(r.width){o.save();o.fillStyle='#111';o.beginPath();if(o.roundRect)o.roundRect(x,y,r.width,r.height,parseFloat(st.borderTopLeftRadius)||8);else o.rect(x,y,r.width,r.height);o.fill();
+        o.globalCompositeOperation='destination-out';o.font=`800 ${st.fontSize} ${st.fontFamily}`;o.textAlign='center';o.textBaseline='middle';
+        if('letterSpacing' in o)o.letterSpacing=st.letterSpacing;o.lineWidth=parseFloat(st.fontSize)*.08;o.fillText(nb.textContent.trim(),x+r.width/2,y+r.height/2+1);o.strokeText(nb.textContent.trim(),x+r.width/2,y+r.height/2+1);o.restore()}}
     try{return o.getImageData(0,0,W,H).data}catch(e){if(fl._cim){fl._cim=null;return compose(fl)}throw e}}
   const A=(d,x,y)=>{x|=0;y|=0;return x<0||y<0||x>=W||y>=H?0:d[(y*W+x)*4+3]};
   function make(fl,kind){
