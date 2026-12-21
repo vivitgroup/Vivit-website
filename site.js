@@ -472,13 +472,13 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     const i=fl.querySelector('.lfloor__logo'),im=i&&i.querySelector('img'),b=fl.querySelector('.lfloor__t b');
     if(i){const r=i.getBoundingClientRect(),cx=r.left-B.left+r.width/2,cy=r.top-B.top+r.height/2,lw=Math.max(2,r.width*.05);
       o.lineWidth=lw;o.strokeStyle=getComputedStyle(i).borderTopColor;o.beginPath();o.arc(cx,cy,r.width/2-lw/2,0,7);o.stroke();
-      if(im&&im.naturalWidth){const m=im.getBoundingClientRect(),s=Math.min(m.width/im.naturalWidth,m.height/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-        o.drawImage(im,m.left-B.left+(m.width-dw)/2,m.top-B.top+(m.height-dh)/2,dw,dh)}}
+      const cim=fl._cim;if(im&&cim&&cim.naturalWidth){const m=im.getBoundingClientRect(),s=Math.min(m.width/cim.naturalWidth,m.height/cim.naturalHeight),dw=cim.naturalWidth*s,dh=cim.naturalHeight*s;
+        o.drawImage(cim,m.left-B.left+(m.width-dw)/2,m.top-B.top+(m.height-dh)/2,dw,dh)}}
     if(b){const s=getComputedStyle(b),rg=document.createRange();rg.selectNodeContents(b);const r=rg.getBoundingClientRect();
       o.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;o.fillStyle=s.color;o.textAlign='left';if('letterSpacing' in o)o.letterSpacing=s.letterSpacing;
       const m=o.measureText(b.textContent),a=m.fontBoundingBoxAscent||parseFloat(s.fontSize)*.8,d=m.fontBoundingBoxDescent||parseFloat(s.fontSize)*.2;
       o.fillText(b.textContent,r.left-B.left,r.top-B.top+(r.height-(a+d))/2+a)}
-    return o.getImageData(0,0,W,H).data}
+    try{return o.getImageData(0,0,W,H).data}catch(e){if(fl._cim){fl._cim=null;return sample(fl)}throw e}}
   function pts(data,step,thr=110){const out=[];
     for(let y=step/2|0;y<H;y+=step)for(let x=step/2|0;x<W;x+=step){const k=(y*W+x|0)*4;if(data[k+3]>thr)out.push({tx:x,ty:y,c:`rgb(${data[k]},${data[k+1]},${data[k+2]})`})}
     return out}
@@ -519,7 +519,10 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
       if(p.l){ctx.fillStyle=p.l>0?'rgba(255,255,255,'+p.l*2.5+')':'rgba(0,0,0,'+(-p.l*1.6)+')';ctx.fillRect(p.tx,y,p.w,p.h)}}}
   const DRAW={tech:drawTech,marketing:drawMkt,hospitality:drawHosp};
   async function go(){
-    try{await Promise.race([Promise.all([document.fonts?document.fonts.ready:0,...fls.map(f=>{const im=f.querySelector('img');return im&&im.decode?im.decode().catch(()=>0):0})]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+    // a CORS-clean copy of each logo, so its pixels can be read
+    const load=f=>{const im=f.querySelector('img');if(!im)return 0;const c=new Image();c.crossOrigin='anonymous';
+      return new Promise(r=>{c.onload=()=>{f._cim=c;r()};c.onerror=()=>r();c.src=im.currentSrc||im.src})};
+    try{await Promise.race([Promise.all([document.fonts?document.fonts.ready:0,...fls.map(load)]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
     if(done)return;
     const B=box.getBoundingClientRect();W=Math.ceil(B.width);H=Math.ceil(B.height);dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;
