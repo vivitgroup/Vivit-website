@@ -523,10 +523,10 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     if(done)return;
     const B=box.getBoundingClientRect();W=Math.ceil(B.width);H=Math.ceil(B.height);dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;
-    let Fs;try{Fs=fls.map(f=>build(f,f.dataset.floor))}catch(e){return showAll()}
+    let Fs;try{Fs=fls.map(f=>build(f,f.dataset.floor))}catch(e){if(/lbwait/.test(location.search))document.title='LBERR '+e;return showAll()}
     const T0=Math.max(performance.now()+60,1150)+(/[?&]lbwait=(\d+)/.test(location.search)?+RegExp.$1:0);
     Fs.forEach((F,i)=>{F.t0=T0+i*260;F.a=1;F.on=false;F.built=false});
-    addEventListener('resize',showAll,{once:true});
+    const w0=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w0)>40)showAll()});
     const tick=t=>{if(done)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);let live=false;
       Fs.forEach((F,i)=>{if(t<F.t0){live=true;return}
         if(!F.on){F.on=true;F.fl.classList.add('is-on')}
