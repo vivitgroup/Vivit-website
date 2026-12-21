@@ -485,18 +485,18 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
   function build(fl,kind){
     const small=W<700,data=sample(fl);let P=[],end=0;
     if(kind==='tech'){
-      let st=small?3:4;P=pts(data,st);if(P.length>1500){st++;P=pts(data,st)}
+      let st=2;P=pts(data,st);if(P.length>2200){st++;P=pts(data,st)}
       P.forEach(p=>{const a=rnd(0,6.283),r=rnd(Math.max(W,H)*.35,Math.max(W,H)*.8);
-        Object.assign(p,{sx:p.tx+Math.cos(a)*r,sy:p.ty+Math.sin(a)*r,s0:rnd(3,5.5),d:rnd(0,650),dur:rnd(850,1250),g:Math.random()<.5?'0':'1',f:st*1.6})});
+        Object.assign(p,{sx:p.tx+Math.cos(a)*r,sy:p.ty+Math.sin(a)*r,s0:rnd(3,5),d:rnd(0,650),dur:rnd(900,1300),g:Math.random()<.5?'0':'1',f:st*2})});
     }else if(kind==='marketing'){
-      let st=small?4:5;P=pts(data,st);if(P.length>1100){st++;P=pts(data,st)}
+      let st=3;P=pts(data,st);if(P.length>1400){st++;P=pts(data,st)}
       P.forEach(p=>Object.assign(p,{sx:p.tx+rnd(-90,90),sy:H+rnd(10,80),ph:rnd(0,6.283),am:rnd(8,26),d:rnd(0,750),dur:rnd(900,1300),
-        sh:SH[Math.random()*SH.length|0],fc:MK[Math.random()*MK.length|0],u:st*1.25}));
+        sh:SH[Math.random()*SH.length|0],fc:MK[Math.random()*MK.length|0],u:st*1.35}));
     }else{
-      const bw=small?6:7,bh=small?3:4;let row=0,rows=[];
+      const bw=small?4:5,bh=small?2:3,GOLD=['#B8832E','#C9974C','#8A5F1C','#D9AE5F'];let row=0,rows=[];
       for(let y=0;y<H;y+=bh,row++){const off=row%2?bw/2:0;
         for(let x=-off;x<W;x+=bw){const cx=Math.round(x+bw/2),cy=Math.round(y+bh/2);if(cx<0||cx>=W)continue;const k=(cy*W+cx)*4;
-          if(data[k+3]>100){const l=rnd(-.12,.1);P.push({tx:x,ty:y,w:bw-1,h:bh-1,row,c:`rgb(${data[k]},${data[k+1]},${data[k+2]})`,l});rows.push(row)}}}
+          if(data[k+3]>100){const l=rnd(-.12,.1);P.push({tx:x,ty:y,w:bw-1,h:bh-1,row,c:`rgb(${data[k]},${data[k+1]},${data[k+2]})`,g:GOLD[Math.random()*4|0],l});rows.push(row)}}}
       const r0=Math.min(...rows),r1=Math.max(...rows),rd=Math.min(45,1100/Math.max(1,r1-r0));
       P.forEach(p=>{p.d=(r1-p.row)*rd+rnd(0,70);p.dur=440});
     }
@@ -509,13 +509,13 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
       ctx.globalAlpha=F.a*Math.min(1,q*2.2);ctx.fillStyle=q<.92?'#38BDF8':p.c;
       ctx.setTransform(dpr*s,0,0,dpr*s,dpr*(p.sx+(p.tx-p.sx)*e),dpr*(p.sy+(p.ty-p.sy)*e));ctx.fillText(p.g,0,0)}}
   function drawMkt(F,t){const n=t-F.t0;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 1px system-ui,sans-serif';
-    for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1)),s=p.u*(1+.7*(1-e)),
+    for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1)),s=p.u*(1+2.4*(1-e)),
       x=p.sx+(p.tx-p.sx)*e+Math.sin(q*9+p.ph)*p.am*(1-e),y=p.sy+(p.ty-p.sy)*e;
       ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=q<1?p.fc:p.c;ctx.setTransform(dpr*s,0,0,dpr*s,dpr*x,dpr*y);
       if(typeof p.sh==='string')ctx.fillText(p.sh,0,.05);else ctx.fill(p.sh)}}
   function drawHosp(F,t){const n=t-F.t0;ctx.setTransform(dpr,0,0,dpr,0,0);
     for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1));
-      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=p.c;const y=p.ty-38*(1-e);ctx.fillRect(p.tx,y,p.w,p.h);
+      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=q<1?p.g:p.c;const y=p.ty-38*(1-e);ctx.fillRect(p.tx,y,p.w,p.h);
       if(p.l){ctx.fillStyle=p.l>0?'rgba(255,255,255,'+p.l*2.5+')':'rgba(0,0,0,'+(-p.l*1.6)+')';ctx.fillRect(p.tx,y,p.w,p.h)}}}
   const DRAW={tech:drawTech,marketing:drawMkt,hospitality:drawHosp};
   async function go(){
