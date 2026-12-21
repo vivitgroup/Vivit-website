@@ -1512,3 +1512,12 @@ html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color
 @media (max-width:860px){.pnd__arm{height:calc(var(--h) * 2.6 - 40px)}}
 .pnd__ui{inset-inline-start:50%;translate:-50% 0}
 [dir=rtl] .pnd__ui{translate:50% 0}
+/* Dec 21 (6): the pendulum hangs from the top centre, with a bigger logo */
+.pnd__pivot{display:block;top:4px;left:calc(50% - 10px);width:20px;height:20px;z-index:2}
+.pnd__arm{top:14px;height:calc(var(--h) - 86px)}
+.pnd__bob{width:128px;height:128px;left:-64px;top:calc(100% - 64px);box-shadow:0 0 0 6px var(--rod),0 22px 40px -14px rgba(0,0,0,.55)}
+.pnd__bob img{width:70%;height:70%}
+.pnd__ui{bottom:14px}
+@media (max-width:860px){.pnd__arm{height:calc(var(--h) - 70px)}.pnd__bob{width:96px;height:96px;left:-48px;top:calc(100% - 48px)}}
+.lnav{display:flex;flex-wrap:wrap;gap:10px}
+.lnav .chip{text-decoration:none}

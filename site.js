@@ -76,7 +76,7 @@ const flags=(location.hash||'').slice(1).split('-').filter(Boolean),has=f=>flags
 const isEn=()=>document.documentElement.lang==='en';
 // guest / owner switch
 const segBtns=document.querySelectorAll('.js-aud [data-aud]');
-function aud(k){const g=document.getElementById('aud-guest'),o=document.getElementById('aud-owner');if(!g||!o)return;g.hidden=k!=='guest';o.hidden=k!=='owner';segBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.aud===k));o.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
+function aud(k){const g=document.getElementById('aud-guest'),o=document.getElementById('aud-owner');if(!g||!o)return;const el=k==='owner'?o:g;el.scrollIntoView({block:'start',behavior:'smooth'});segBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.aud===k));o.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
 document.querySelectorAll('[data-aud]').forEach(b=>b.addEventListener('click',()=>aud(b.dataset.aud)));
 if(has('owner'))aud('owner');
 // gallery thumbs
@@ -167,7 +167,7 @@ if(tl.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isInters
 document.querySelectorAll('.js-share').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(location.href.split('#')[0]).catch(()=>{});const sp=b.querySelector('[data-en]');if(sp){sp.dataset.ar='اتنسخ';sp.dataset.en='Copied';sp.textContent=isEn()?'Copied':'اتنسخ'}}));
 // legal switch
 const lg=document.querySelectorAll('.js-legal [data-l]');
-function legal(k){lg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));document.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.l!==k)}
+function legal(k){document.getElementById(k==='terms'?'t1':'p1')?.scrollIntoView({block:'start'})}
 lg.forEach(b=>b.addEventListener('click',()=>legal(b.dataset.l)));
 if(lg.length&&has('terms'))legal('terms');
 }
@@ -400,41 +400,48 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
 }
 
-// ===== Dec 21: a pendulum as tall as the screen swings on its own; fully right shows page 1, fully left shows page 2 =====
+// ===== Dec 21: a pendulum hung from the top centre swings across the screen; fully right shows page 1, fully left shows page 2; it rests 2 seconds at each end =====
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('[data-pnd]').forEach(sec=>{
   if(reduce)return;
   sec.classList.add('is-live');
   const p1=sec.querySelector('.pnd__pg--1'),p2=sec.querySelector('.pnd__pg--2'),arm=sec.querySelector('.pnd__arm'),
-    cnt=sec.querySelector('.pnd__count b'),btn=sec.querySelector('.pnd__pause'),slide=sec.closest('.slide');
-  const T=10000;            // one full swing there and back
-  let t=0,last=0,user=false,hold=false,cur=0;
+    cnt=sec.querySelector('.pnd__count b'),slide=sec.closest('.slide');
+  const SWING=1600,HOLD=2000,CYCLE=2*(SWING+HOLD),PY=14;
+  let t=0,last=0,hold=0,cur=0;
   const size=()=>sec.style.setProperty('--pnd-h',(slide?slide.clientHeight:innerHeight-(document.querySelector('.v-nav')?.offsetHeight||0))+'px');
   size();addEventListener('resize',size);
   const on=()=>!document.hidden&&(!slide||slide.classList.contains('on')||slide.classList.contains('in'));
-  const page=i=>{if(i===cur)return;cur=i;if(cnt)cnt.textContent='0'+i;
-    p1.inert=i===2;p2.inert=i===1};
-  page(1);
+  // where the swing is: +1 fully right, -1 fully left; it settles with a small wobble at each end
+  const pos=ms=>{const c=ms%CYCLE;
+    const rest=(x,to)=>to*(1-.045*Math.exp(-x/240)*(1-Math.cos(x/75)));
+    if(c<HOLD)return rest(c+SWING*0,1)*(c<1?1:1);
+    if(c<HOLD+SWING)return Math.cos(Math.PI*(c-HOLD)/SWING);
+    if(c<2*HOLD+SWING)return rest(c-HOLD-SWING,-1);
+    return -Math.cos(Math.PI*(c-2*HOLD-SWING)/SWING)};
+  const page=i=>{if(i===cur)return;cur=i;if(cnt)cnt.textContent='0'+i};
+  const set=(el,z,clip,op)=>{el.style.zIndex=z;el.style.clipPath=clip;el.style.opacity=op;el.style.pointerEvents=op<.5?'none':'';el.inert=op<.5};
   const draw=()=>{
-    const W=sec.clientWidth,H=sec.clientHeight,P=H*1.6;    // the pivot hangs above the screen, so the rod crosses the whole page
-    const s=Math.cos(t/T*2*Math.PI);                       // starts fully right
-    const e=Math.sign(s)*Math.pow(Math.abs(s),.55);         // lingers a little at each end, like a real swing
-    const A=Math.atan((W/2+60)/P);                          // at each end the rod leaves the screen and one page shows whole
-    const th=A*e;                                           // > 0: the bottom of the rod is to the right
+    const W=sec.clientWidth,H=sec.clientHeight,L=arm.offsetHeight||H-90,e=pos(t);
+    const A=Math.min(Math.atan((W/2)/L),1.1),th=A*e;
     arm.style.transform=`rotate(${(-th).toFixed(4)}rad)`;
-    const k=Math.tan(th),x0=W/2+k*P,xb=W/2+k*(P+H);
-    p1.style.clipPath=`polygon(-2px -2px,${x0.toFixed(1)}px -2px,${xb.toFixed(1)}px ${H+2}px,-2px ${H+2}px)`;
-    p2.style.clipPath=`polygon(${x0.toFixed(1)}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb.toFixed(1)}px ${H+2}px)`;
-    if(e>.6)page(1);else if(e<-.6)page(2)};
+    const k=Math.tan(th),xt=(W/2-k*PY).toFixed(1),xb=(W/2+k*(H-PY)).toFixed(1);
+    const left=`polygon(-2px -2px,${xt}px -2px,${xb}px ${H+2}px,-2px ${H+2}px)`,right=`polygon(${xt}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb}px ${H+2}px)`;
+    if(e>=0){set(p1,1,'none',1);set(p2,2,right,Math.min(1,Math.max(0,(1-e)/.3)))}
+    else{set(p2,1,'none',1);set(p1,2,left,Math.min(1,Math.max(0,(1+e)/.3)))}
+    page(e>=0?1:2)};
   const loop=now=>{requestAnimationFrame(loop);const dt=last?Math.min(64,now-last):0;last=now;
-    if(user||hold||!on())return;t+=dt;draw()};
+    if(Date.now()<hold||!on())return;t+=dt;draw()};
   draw();requestAnimationFrame(loop);
-  // pause while a link or button on the page is being used, and on request
-  sec.addEventListener('focusin',e=>{if(e.target.closest('.pnd__pg'))hold=true});
-  sec.addEventListener('focusout',()=>{hold=false});
-  sec.querySelectorAll('.pnd__pg a').forEach(a=>{a.addEventListener('pointerenter',()=>{hold=true});a.addEventListener('pointerleave',()=>{hold=false})});
-  btn&&btn.addEventListener('click',()=>{user=!user;btn.setAttribute('aria-pressed',String(user))});
+  // it stops while you point at, press or tab to anything on the page
+  const stay=ms=>{hold=Math.max(hold,Date.now()+ms)};
+  sec.querySelectorAll('.pnd__pg a,.pnd__pg button,.pnd__list li,.pnd__h,.pnd__fig').forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=Infinity});
+    el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold=Date.now()+400})});
+  sec.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')stay(4000)},{passive:true});
+  sec.addEventListener('focusin',()=>{hold=Infinity});
+  sec.addEventListener('focusout',()=>{hold=Date.now()+400});
   document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(draw,30)));
 });
 }
