@@ -485,9 +485,9 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
   function make(fl,kind){
     const K=compose(fl),d=K.data,F={fl,kind,K};
     if(kind==='tech'){
-      const cw=small?8:11,ch=cw*1.15,cols=Math.ceil(W/cw),rows=Math.ceil(H/ch),lock=[];
+      const cw=small?7:9,ch=cw*1.12,cols=Math.ceil(W/cw),rows=Math.ceil(H/ch),lock=[];
       const cs=[];for(let c=0;c<cols;c++){const g=[];for(let r=0;r<rows;r++)g.push(Math.random()<.5?'0':'1');
-        cs.push({x:c*cw+cw/2,d:rnd(0,520),v:H/rnd(780,1050),g,l:(10+Math.random()*8)|0})}
+        cs.push({x:c*cw+cw/2,d:rnd(0,520),v:H/rnd(780,1050),g,l:(12+Math.random()*10)|0})}
       for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)if(A(d,c*cw+cw/2,r*ch+ch/2)>110)lock.push({c,r,x:c*cw+cw/2,y:r*ch+ch/2,g:Math.random()<.5?'0':'1'});
       let end=0;cs.forEach(o=>end=Math.max(end,o.d+(H+o.l*ch+ch)/o.v));
       Object.assign(F,{cw,ch,cs,lock,end:Math.min(end,2300)});
@@ -509,7 +509,7 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     }
     return F}
   // drawing; n is ms since the floor started, g the context to draw into
-  function dTech(F,n,g){g.font=`700 ${F.cw*1.05}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';
+  function dTech(F,n,g){g.font=`800 ${F.cw*1.32}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';
     g.setTransform(dpr,0,0,dpr,0,0);
     if(n<F.end+400)for(const o of F.cs){const hy=(n-o.d)*o.v-F.ch;if(hy<-F.ch)continue;const hr=Math.floor(hy/F.ch);
       if(Math.random()<.25)o.g[(Math.random()*o.g.length)|0]=Math.random()<.5?'0':'1';
