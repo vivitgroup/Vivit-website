@@ -406,7 +406,7 @@ const secs=[...document.querySelectorAll('[data-pnd]')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(secs.length&&window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
-  const rtl=()=>document.documentElement.dir==='rtl',sg=()=>rtl()?-1:1,A=22;
+  const rtl=()=>document.documentElement.dir==='rtl',sg=()=>rtl()?-1:1,A=28;
   secs.forEach(sec=>{
     const pin=sec.querySelector('.pnd__pin'),arm=sec.querySelector('.pnd__arm'),bob=sec.querySelector('.pnd__bob'),sh=sec.querySelector('.pnd__shadow'),
       states=[...sec.querySelectorAll('.pnd__state')],imgs=[...sec.querySelectorAll('.pnd__img')],ticks=[...sec.querySelectorAll('.pnd__tick')],
