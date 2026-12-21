@@ -515,7 +515,7 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
       if(typeof p.sh==='string')ctx.fillText(p.sh,0,.05);else ctx.fill(p.sh)}}
   function drawHosp(F,t){const n=t-F.t0;ctx.setTransform(dpr,0,0,dpr,0,0);
     for(const p of F.P){const q=(n-p.d)/p.dur;if(q<=0)continue;const e=oc(Math.min(q,1));
-      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=q<1?p.g:p.c;const y=p.ty-38*(1-e);ctx.fillRect(p.tx,y,p.w,p.h);
+      ctx.globalAlpha=F.a*Math.min(1,q*3);ctx.fillStyle=p.g;const y=p.ty-38*(1-e);ctx.fillRect(p.tx,y,p.w,p.h);
       if(p.l){ctx.fillStyle=p.l>0?'rgba(255,255,255,'+p.l*2.5+')':'rgba(0,0,0,'+(-p.l*1.6)+')';ctx.fillRect(p.tx,y,p.w,p.h)}}}
   const DRAW={tech:drawTech,marketing:drawMkt,hospitality:drawHosp};
   async function go(){
