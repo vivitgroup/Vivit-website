@@ -429,7 +429,7 @@ if(secs.length&&window.gsap&&window.ScrollTrigger&&!reduce){
       onUpdate:self=>{const p=self.progress;show(Math.min(N-1,Math.floor(p*N)));if(bar)bar.style.transform='scaleX('+p.toFixed(3)+')'}}});
     tl.fromTo(arm,{rotation:()=>-A*sg()},{rotation:()=>A*sg(),duration:1},0)
       .fromTo(bob,{rotationY:()=>16*sg()},{rotationY:()=>-16*sg(),duration:1},0)
-      .fromTo(sh,{x:()=>-reach()*sg()},{x:()=>reach()*sg(),duration:1},0);
+      .fromTo(sh,{x:()=>reach()*sg()},{x:()=>-reach()*sg(),duration:1},0);
   });
   document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>ScrollTrigger.refresh(),60)));
   addEventListener('load',()=>ScrollTrigger.refresh());
