@@ -1510,3 +1510,5 @@ html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color
 .pnd__pivot{display:none}
 .pnd__arm{top:calc(var(--h) * -1.6);height:calc(var(--h) * 2.6 - 46px)}
 @media (max-width:860px){.pnd__arm{height:calc(var(--h) * 2.6 - 40px)}}
+.pnd__ui{inset-inline-start:50%;translate:-50% 0}
+[dir=rtl] .pnd__ui{translate:50% 0}
