@@ -524,7 +524,7 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     const B=box.getBoundingClientRect();W=Math.ceil(B.width);H=Math.ceil(B.height);dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;
     let Fs;try{Fs=fls.map(f=>build(f,f.dataset.floor))}catch(e){return showAll()}
-    const T0=Math.max(performance.now()+60,1150);
+    const T0=Math.max(performance.now()+60,1150)+(/[?&]lbwait=(\d+)/.test(location.search)?+RegExp.$1:0);
     Fs.forEach((F,i)=>{F.t0=T0+i*260;F.a=1;F.on=false;F.built=false});
     addEventListener('resize',showAll,{once:true});
     const tick=t=>{if(done)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);let live=false;
