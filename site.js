@@ -472,33 +472,33 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     const b=fl.querySelector('.lfloor__t b'),i=fl.querySelector('.lfloor__logo'),name=(b?b.textContent:'VIVIT').trim(),k=name.indexOf('-');
     const L1=k>0?name.slice(0,k):name,L2=k>0?name.slice(k+1):'',ff=b?getComputedStyle(b).fontFamily:'sans-serif';
     o.font=`800 100px ${ff}`;const wm=Math.max(o.measureText(L1).width,L2?o.measureText(L2).width:0);
-    const fs=Math.min(H*(small?.13:.17),W*.84/wm*100),lg=Math.min(H*.19,fs*1.3),lh=fs*1.02,gap=fs*.32;
-    const tot=lg+gap+lh*(L2?2:1);let y=(H-tot)/2;const cx=W/2,cy=y+lg/2,lw=Math.max(3,lg*.05);
+    const fs=Math.min(H*(small?.15:.23),W*.82/wm*100),lg=Math.min(H*.2,fs*1.15),lh=fs*1.04,gap=fs*.3;
+    const tot=lg+gap+lh*(L2?2:1);let y=(H-tot)/2;const cx=W/2,cy=y+lg/2,lw=Math.max(5,lg*.09);
     o.lineWidth=lw;o.strokeStyle=i?getComputedStyle(i).borderTopColor:'#888';o.beginPath();o.arc(cx,cy,lg/2-lw/2,0,7);o.stroke();
     if(fl._cim){const im=fl._cim,z=lg*.62/Math.max(im.naturalWidth,im.naturalHeight);o.drawImage(im,cx-im.naturalWidth*z/2,cy-im.naturalHeight*z/2,im.naturalWidth*z,im.naturalHeight*z)}
     y+=lg+gap;o.font=`800 ${fs}px ${ff}`;o.textAlign='center';o.textBaseline='top';o.fillStyle='#111';
-    if('letterSpacing' in o)o.letterSpacing=(fs*.02)+'px';
-    o.fillText(L1,cx,y);if(L2)o.fillText(L2,cx,y+lh);
+    if('letterSpacing' in o)o.letterSpacing=(fs*.05)+'px';o.lineJoin='round';o.lineWidth=fs*.07;o.strokeStyle='#111';
+    o.fillText(L1,cx,y);o.strokeText(L1,cx,y);if(L2){o.fillText(L2,cx,y+lh);o.strokeText(L2,cx,y+lh)}
     let data;try{data=o.getImageData(0,0,W,H).data}catch(e){if(fl._cim){fl._cim=null;return compose(fl)}throw e}
     return {data,cx:W/2,cy:H/2,w:W*.86,h:tot}}
   const A=(d,x,y)=>{x|=0;y|=0;return x<0||y<0||x>=W||y>=H?0:d[(y*W+x)*4+3]};
   function make(fl,kind){
     const K=compose(fl),d=K.data,F={fl,kind,K};
     if(kind==='tech'){
-      const cw=small?9:12,ch=cw*1.18,cols=Math.ceil(W/cw),rows=Math.ceil(H/ch),lock=[];
+      const cw=small?8:11,ch=cw*1.15,cols=Math.ceil(W/cw),rows=Math.ceil(H/ch),lock=[];
       const cs=[];for(let c=0;c<cols;c++){const g=[];for(let r=0;r<rows;r++)g.push(Math.random()<.5?'0':'1');
         cs.push({x:c*cw+cw/2,d:rnd(0,520),v:H/rnd(780,1050),g,l:(10+Math.random()*8)|0})}
       for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)if(A(d,c*cw+cw/2,r*ch+ch/2)>110)lock.push({c,r,x:c*cw+cw/2,y:r*ch+ch/2,g:Math.random()<.5?'0':'1'});
       let end=0;cs.forEach(o=>end=Math.max(end,o.d+(H+o.l*ch+ch)/o.v));
       Object.assign(F,{cw,ch,cs,lock,end:Math.min(end,2300)});
     }else if(kind==='marketing'){
-      const st=small?11:14,P=[];
+      const st=small?8:11,P=[];
       for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st)if(A(d,x,y)>110){const a=rnd(0,6.283),r=Math.max(W,H)*rnd(.6,.85);
         P.push({tx:x,ty:y,sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r,bx:rnd(-.35,.35)*W,by:rnd(-.35,.35)*H,r0:rnd(-2.4,2.4),
           d:(x/W)*700+rnd(0,520),dur:rnd(620,880),i:Math.random()*4|0})}
-      let end=0;P.forEach(p=>end=Math.max(end,p.d+p.dur));Object.assign(F,{P,u:st*1.02,end});
+      let end=0;P.forEach(p=>end=Math.max(end,p.d+p.dur));Object.assign(F,{P,u:st*1.05,end});
     }else{
-      const bw=small?12:18,bh=bw/2,P=[];let row=0,minR=1e9,maxR=-1,minX=1e9,maxX=-1;
+      const bw=small?10:16,bh=bw/2,P=[];let row=0,minR=1e9,maxR=-1,minX=1e9,maxX=-1;
       for(let y=0;y<H;y+=bh,row++){const off=row%2?bw/2:0;
         for(let x=-off;x<W;x+=bw){const m=y+bh/2,n=(A(d,x+bw*.22,m)>100)+(A(d,x+bw*.5,m)>100)+(A(d,x+bw*.78,m)>100);
           if(n>=2){P.push({x,y,row,c:['#B8832E','#C9974C','#A8742A','#D3A65A'][Math.random()*4|0]});minR=Math.min(minR,row);maxR=Math.max(maxR,row);minX=Math.min(minX,x);maxX=Math.max(maxX,x+bw)}}}
