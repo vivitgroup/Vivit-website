@@ -428,8 +428,8 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     arm.style.transform=`rotate(${(-th).toFixed(4)}rad)`;
     const k=Math.tan(th),xt=(W/2-k*PY).toFixed(1),xb=(W/2+k*(H-PY)).toFixed(1);
     const left=`polygon(-2px -2px,${xt}px -2px,${xb}px ${H+2}px,-2px ${H+2}px)`,right=`polygon(${xt}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb}px ${H+2}px)`;
-    if(e>=0){set(p1,1,'none',1);set(p2,2,right,Math.min(1,Math.max(0,(1-e)/.3)))}
-    else{set(p2,1,'none',1);set(p1,2,left,Math.min(1,Math.max(0,(1+e)/.3)))}
+    if(e>=0){set(p1,1,'none',1);set(p2,2,right,Math.min(1,Math.max(0,(.9-e)/.25)))}
+    else{set(p2,1,'none',1);set(p1,2,left,Math.min(1,Math.max(0,(.9+e)/.25)))}
     page(e>=0?1:2)};
   const loop=now=>{requestAnimationFrame(loop);const dt=last?Math.min(64,now-last):0;last=now;
     if(Date.now()<hold||!on())return;t+=dt;draw()};
