@@ -1523,3 +1523,5 @@ html.screen-on .slide>.pnd{padding-block:0}
 .pnd__bob{transform:none;translate:-50% -50%}
 .pnd.is-live .pnd__bob{translate:none}
 @media (max-width:860px){.pnd__count{display:none}.wrap.pnd__foot{padding-inline-end:96px}}
+.pnd__arm{top:18px}
+.pnd__shadow{margin-top:18px}
