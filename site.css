@@ -1520,3 +1520,6 @@ html.screen-on .pnd h2.pnd__h{font-size:clamp(34px,5vw,84px)}
 html.screen-on .slide>.pnd{padding-block:0}
 .wrap.pnd__foot{display:flex;width:100%;box-sizing:border-box}
 .pnd__bar{min-width:60px;height:3px}
+.pnd__bob{transform:none;translate:-50% -50%}
+.pnd.is-live .pnd__bob{translate:none}
+@media (max-width:860px){.pnd__count{display:none}.wrap.pnd__foot{padding-inline-end:96px}}
