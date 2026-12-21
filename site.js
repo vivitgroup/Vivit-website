@@ -421,16 +421,16 @@ document.querySelectorAll('[data-pnd]').forEach(sec=>{
     if(c<2*HOLD+SWING)return rest(c-HOLD-SWING,-1);
     return -Math.cos(Math.PI*(c-2*HOLD-SWING)/SWING)};
   const page=i=>{if(i===cur)return;cur=i;if(cnt)cnt.textContent='0'+i};
-  const set=(el,z,clip,op)=>{el.style.zIndex=z;el.style.clipPath=clip;el.style.opacity=op;el.style.pointerEvents=op<.5?'none':'';el.inert=op<.5};
+  const set=(el,z,clip,op)=>{el.style.zIndex=z;el.style.clipPath=clip;el.style.opacity=op};
   const draw=()=>{
-    const W=sec.clientWidth,H=sec.clientHeight,L=arm.offsetHeight||H-90,e=pos(t);
-    const A=Math.min(Math.atan((W/2)/L),1.1),th=A*e;
+    // the full-page swing: the pivot hangs above the screen, so the rod crosses the whole page and each end shows one page whole
+    const W=sec.clientWidth,H=sec.clientHeight,P=H*1.6,s=Math.cos(t/10000*2*Math.PI),e=Math.sign(s)*Math.pow(Math.abs(s),.55);
+    const A=Math.atan((W/2+60)/P),th=A*e;
     arm.style.transform=`rotate(${(-th).toFixed(4)}rad)`;
-    const k=Math.tan(th),xt=(W/2-k*PY).toFixed(1),xb=(W/2+k*(H-PY)).toFixed(1);
-    const left=`polygon(-2px -2px,${xt}px -2px,${xb}px ${H+2}px,-2px ${H+2}px)`,right=`polygon(${xt}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb}px ${H+2}px)`;
-    if(e>=0){set(p1,1,'none',1);set(p2,2,right,Math.min(1,Math.max(0,(.9-e)/.25)))}
-    else{set(p2,1,'none',1);set(p1,2,left,Math.min(1,Math.max(0,(.9+e)/.25)))}
-    page(e>=0?1:2)};
+    const k=Math.tan(th),x0=(W/2+k*P).toFixed(1),xb=(W/2+k*(P+H)).toFixed(1);
+    set(p1,1,`polygon(-2px -2px,${x0}px -2px,${xb}px ${H+2}px,-2px ${H+2}px)`,1);
+    set(p2,1,`polygon(${x0}px -2px,${W+2}px -2px,${W+2}px ${H+2}px,${xb}px ${H+2}px)`,1);
+    if(e>.6)page(1);else if(e<-.6)page(2)};
   const loop=now=>{requestAnimationFrame(loop);const dt=last?Math.min(64,now-last):0;last=now;
     if(Date.now()<hold||!on())return;t+=dt;draw()};
   draw();requestAnimationFrame(loop);

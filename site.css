@@ -1521,3 +1521,7 @@ html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color
 @media (max-width:860px){.pnd__arm{height:calc(var(--h) - 70px)}.pnd__bob{width:96px;height:96px;left:-48px;top:calc(100% - 48px)}}
 .lnav{display:flex;flex-wrap:wrap;gap:10px}
 .lnav .chip{text-decoration:none}
+/* Dec 21 (7): back to the full-page swing, with the big logo */
+.pnd__pivot{display:none}
+.pnd__arm{top:calc(var(--h) * -1.6);height:calc(var(--h) * 2.6 - 86px)}
+@media (max-width:860px){.pnd__arm{height:calc(var(--h) * 2.6 - 70px)}}
