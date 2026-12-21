@@ -333,7 +333,7 @@ if(SCREEN){
   function go(j){if(anim||j===cur||j<0||j>=slides.length)return;anim=true;
     const a=slides[cur],b=slides[j],fwd=j>cur,hz=horiz(fwd?b:a),ax=hz?'X':'Y';
     let sg=fwd?1:-1;if(rtl())sg=-sg;
-    b.scrollTop=0;b.querySelectorAll('.rv').forEach(x=>x.classList.remove('in'));b.classList.add('in');a.classList.add('out');setTimeout(()=>b.querySelectorAll('.rv').forEach((x,n)=>setTimeout(()=>x.classList.add('in'),n*70)),D*.45);
+    b.scrollTop=fwd?0:b.scrollHeight;b.querySelectorAll('.rv').forEach(x=>x.classList.remove('in'));b.classList.add('in');a.classList.add('out');setTimeout(()=>b.querySelectorAll('.rv').forEach((x,n)=>setTimeout(()=>x.classList.add('in'),n*70)),D*.45);
     // a pendulum: the new section swings in from a pivot above the screen and settles; the old one swings away into the depth
     a.style.transformOrigin=b.style.transformOrigin=PIV;
     const ao=a.animate([{transform:'none',opacity:1,filter:'brightness(1)'},{transform:`rotate(${-sg*20}deg) rotateY(${sg*14}deg) translateZ(-220px)`,opacity:0,filter:'brightness(.7)'}],{duration:D*.55,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'});
@@ -351,7 +351,8 @@ if(SCREEN){
     if(d>0&&pos>=max-6)return false;if(d<0&&pos<=6)return false;
     el.scrollBy({left:d*(rtl()?-1:1)*el.clientWidth*.85,behavior:'smooth'});lock=Date.now()+520;return true};
   const sStep=(sl,d)=>{const sh=shows.find(o=>sl.contains(o.sh));if(!sh)return false;const ok=sh.step(d);if(ok)lock=Date.now()+560;return ok};
-  const step=d=>{if(anim||Date.now()<lock)return;const sl=slides[cur];if(hStep(sl,d)||sStep(sl,d))return;go(cur+d)};
+  const step=d=>{if(anim||Date.now()<lock)return;const sl=slides[cur];if(hStep(sl,d)||sStep(sl,d))return;
+    if(sl.querySelector('.pend.is-live')&&canScroll(sl,d)){sl.scrollBy({top:d*sl.clientHeight*.6,behavior:'smooth'});lock=Date.now()+450;return}go(cur+d)};
   const overlay=()=>!!document.querySelector('.ov.on,.drawer.on')||root.classList.contains('intro-on');
   const canScroll=(sl,d)=>d>0?sl.scrollTop+sl.clientHeight<sl.scrollHeight-2:sl.scrollTop>2;
   // wheel: one step per gesture, so a trackpad's long glide doesn't skip sections
@@ -397,4 +398,41 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       el.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');el.style.setProperty('--ry',(x*10).toFixed(2)+'deg')});
     el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
+}
+
+// ===== Dec 21: the first two parts of each floor in one pinned section; a pendulum swings with the scroll and the copy changes at each stage (GSAP ScrollTrigger, pin + scrub) =====
+{
+const secs=[...document.querySelectorAll('[data-pend]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(secs.length&&window.gsap&&window.ScrollTrigger&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  const rtl=()=>document.documentElement.dir==='rtl',sg=()=>rtl()?-1:1,A=22;
+  secs.forEach(sec=>{
+    const pin=sec.querySelector('.pend__pin'),arm=sec.querySelector('.pend__arm'),bob=sec.querySelector('.pend__bob'),sh=sec.querySelector('.pend__shadow'),
+      states=[...sec.querySelectorAll('.pend__state')],imgs=[...sec.querySelectorAll('.pend__img')],ticks=[...sec.querySelectorAll('.pend__tick')],
+      cnt=sec.querySelector('.pend__count b'),bar=sec.querySelector('.pend__bar i'),N=states.length;
+    const sc=sec.closest('.slide')||window;
+    const H=()=>sc===window?innerHeight-(document.querySelector('.v-nav')?.offsetHeight||0):sc.clientHeight;
+    const size=()=>sec.style.setProperty('--pend-h',H()+'px');
+    size();sec.classList.add('is-live');ScrollTrigger.addEventListener('refreshInit',size);
+    let cur=-1;
+    const show=i=>{if(i===cur)return;cur=i;
+      states.forEach((s,j)=>{const on=j===i;s.classList.toggle('is-on',on);s.classList.toggle('is-past',j<i);s.inert=!on});
+      imgs.forEach((m,j)=>m.classList.toggle('is-on',j===i));ticks.forEach((t,j)=>t.classList.toggle('is-on',j===i));
+      if(cnt)cnt.textContent='0'+(i+1)};
+    show(0);
+    gsap.set(bob,{xPercent:-50,yPercent:-50,transformPerspective:900});
+    gsap.set(sh,{xPercent:-50});
+    const reach=()=>arm.offsetHeight*Math.sin(A*Math.PI/180);
+    const tl=gsap.timeline({defaults:{ease:'sine.inOut'},scrollTrigger:{trigger:sec,scroller:sc,start:'top top',end:()=>'+='+Math.round(H()*(N-1)*1.1),
+      pin:pin,scrub:true,invalidateOnRefresh:true,
+      onUpdate:self=>{const p=self.progress;show(Math.min(N-1,Math.floor(p*N)));if(bar)bar.style.transform='scaleX('+p.toFixed(3)+')'}}});
+    tl.fromTo(arm,{rotation:()=>-A*sg()},{rotation:()=>A*sg(),duration:1},0)
+      .fromTo(bob,{rotationY:()=>16*sg()},{rotationY:()=>-16*sg(),duration:1},0)
+      .fromTo(sh,{x:()=>-reach()*sg()},{x:()=>reach()*sg(),duration:1},0);
+  });
+  document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>ScrollTrigger.refresh(),60)));
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
 }
