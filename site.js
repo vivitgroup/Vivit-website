@@ -1,3 +1,5 @@
+// Dec 22: page changes and scrolling carry no effects (the user asked for plain moves); the lobby intro and the pendulum stay
+const NOFX=true;
 {
 const flags=(location.hash||'').slice(1).split('-').filter(Boolean);
 const has=f=>flags.includes(f);
@@ -198,14 +200,14 @@ const here=document.querySelector('.v-nav .floorlcd b,.cab__lcd b')?.textContent
 const show=n=>{lcd.textContent=n};
 document.querySelectorAll('.lift__btn,.door,.coc,.cpath,.fbtn,.lfloor').forEach(a=>a.addEventListener('click',e=>{
   if(a.classList.contains('is-here')){e.preventDefault();document.getElementById('elevator')?.classList.remove('on');return}
-  if(reduce||!doors)return;
+  if(NOFX||reduce||!doors)return;
   e.preventDefault();const to=FN[(a.getAttribute('href')||'').split(/[?#]/)[0]]||'';show(here+(to?' ▸ '+to:''));doors.classList.add('on');void doors.offsetWidth;doors.classList.add('closing');
   try{sessionStorage.setItem('vv-arrive','1')}catch(_){}
   setTimeout(()=>{location.href=a.getAttribute('href')},340);
 }));
 // arrival: doors open on the new floor
 let arrive=false;try{arrive=sessionStorage.getItem('vv-arrive')==='1';sessionStorage.removeItem('vv-arrive')}catch(_){}
-if(doors&&!reduce&&(arrive||has('arrive'))){show(here);doors.classList.add('on','shut');requestAnimationFrame(()=>requestAnimationFrame(()=>{doors.classList.remove('shut');doors.classList.add('opening');setTimeout(()=>doors.classList.remove('on','opening'),520)}))}
+if(doors&&!NOFX&&!reduce&&(arrive||has('arrive'))){show(here);doors.classList.add('on','shut');requestAnimationFrame(()=>requestAnimationFrame(()=>{doors.classList.remove('shut');doors.classList.add('opening');setTimeout(()=>doors.classList.remove('on','opening'),520)}))}
 if(has('lift'))document.getElementById('elevator')?.classList.add('on');
 }
 document.querySelectorAll('[data-open=elevator]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('drawer');if(d&&d.classList.contains('on')){d.classList.remove('on');document.querySelector('.burger')?.setAttribute('aria-expanded','false')}}));
@@ -242,13 +244,13 @@ const vt=('PageRevealEvent' in window)&&CSS.supports('view-transition-name: a');
 const local=a=>{if(!a||a.target==='_blank'||a.hasAttribute('download'))return false;const h=a.getAttribute('href')||'';if(!h||h.startsWith('#')||/^(mailto|tel|javascript):/i.test(h))return false;try{const u=new URL(a.href,location.href);return u.origin===location.origin&&!(u.pathname===location.pathname&&u.hash)}catch(_){return false}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!local(a))return;
   try{sessionStorage.setItem('vv-xy',Math.round(e.clientX/innerWidth*100)+','+Math.round(e.clientY/innerHeight*100))}catch(_){}
-  if(vt||reduce||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  if(NOFX||vt||reduce||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();const sw=document.createElement('div');sw.className='swipe';document.body.append(sw);void sw.offsetWidth;sw.classList.add('in');
   try{sessionStorage.setItem('vv-swipe','1')}catch(_){}
   setTimeout(()=>{location.href=a.href},460)});
 addEventListener('pageswap',e=>{try{if(sessionStorage.getItem('vv-arrive')==='1')e.viewTransition?.skipTransition()}catch(_){}});
 let sw0=false;try{sw0=sessionStorage.getItem('vv-swipe')==='1';sessionStorage.removeItem('vv-swipe')}catch(_){}
-if(sw0&&!reduce){const sw=document.createElement('div');sw.className='swipe cover';document.body.append(sw);requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('out');setTimeout(()=>sw.remove(),500)}))}
+if(sw0&&!NOFX&&!reduce){const sw=document.createElement('div');sw.className='swipe cover';document.body.append(sw);requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.classList.add('out');setTimeout(()=>sw.remove(),500)}))}
 addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.swipe').forEach(x=>x.remove())});
 }
 

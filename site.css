@@ -1541,3 +1541,6 @@ html.screen-on main{perspective:1800px;perspective-origin:50% 0;background:color
 /* Dec 21 (9): one floor at a time; skip button */
 .lfx-skip{position:absolute;z-index:3;bottom:14px;inset-inline-end:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);color:var(--ink);font:600 var(--fs-label)/1 var(--font-body,inherit);cursor:pointer;backdrop-filter:blur(6px)}
 .lfx-skip:hover{background:#fff}.lfx-skip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* Dec 22: no page-change or scroll effects. Pages change instantly, sections are simply there as you scroll */
+@view-transition{navigation:none}
+.rv,.rv.in{opacity:1!important;transform:none!important;transition:none!important}
