@@ -1,8 +1,135 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/pages/lobby.html", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "/pages/services.html",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/pages/work.html",
+      "permanent": false
+    },
+    {
+      "source": "/insights",
+      "destination": "/pages/insights.html",
+      "permanent": false
+    },
+    {
+      "source": "/guides",
+      "destination": "/pages/insights.html",
+      "permanent": false
+    },
+    {
+      "source": "/compare",
+      "destination": "/pages/insights.html",
+      "permanent": false
+    },
+    {
+      "source": "/resources",
+      "destination": "/pages/insights.html",
+      "permanent": false
+    },
+    {
+      "source": "/industries",
+      "destination": "/pages/services.html",
+      "permanent": false
+    },
+    {
+      "source": "/solutions",
+      "destination": "/pages/tech.html",
+      "permanent": false
+    },
+    {
+      "source": "/ai",
+      "destination": "/pages/tech.html",
+      "permanent": false
+    },
+    {
+      "source": "/technical/:path*",
+      "destination": "/pages/tech.html",
+      "permanent": false
+    },
+    {
+      "source": "/marketing",
+      "destination": "/pages/marketing.html",
+      "permanent": false
+    },
+    {
+      "source": "/marketing/:path*",
+      "destination": "/pages/marketing.html",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/marketing.html#contact",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/pages/legal.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/pages/legal.html#terms",
+      "permanent": false
+    },
+    {
+      "source": "/company-facts",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/evidence",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/editorial-policy",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio-evidence",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/locations/:path*",
+      "destination": "/pages/lobby.html",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(ar|en|de|fr|zh|pl|sv|es|ru|pt)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(ar|en|de|fr|zh|pl|sv|es|ru|pt)/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(img|video|fonts)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
+    {
+      "source": "/(img|video|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }
