@@ -1705,3 +1705,4 @@ html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
 .marquee{display:block!important}
 .marquee__row{display:flex!important;flex-wrap:wrap!important;width:auto!important;max-width:none!important;transform:none!important}
 .marquee__row+.marquee__row{display:none!important}
+.marquee{-webkit-mask-image:none!important;mask-image:none!important}
