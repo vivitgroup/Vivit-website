@@ -1595,3 +1595,4 @@ html[dir=rtl] .wgy h2{line-height:1.25}
 /* floor-display numbers: one size, one line */
 .mh-stats--big b{font-size:clamp(40px,4.6vw,72px)!important;line-height:1!important;justify-self:start}
 .mh-stats--big>div{align-content:start}
+@media (max-width:767px){body:has(.mbar){padding-bottom:84px}}
