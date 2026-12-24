@@ -1618,3 +1618,44 @@ html.intro-on .wafab,html.lb-build:not(.lb-done) .wafab{opacity:0;pointer-events
 @media (prefers-reduced-motion:reduce){.wafab{transition:none}}
 /* Changa sits higher in its line box than Readex Pro, so the marker under a headline word moves up to stay behind the letters */
 :is(h1,h2) .v-mark{background:linear-gradient(transparent 52%,var(--accent) 52%,var(--accent) 80%,transparent 80%)}
+/* ===== Dec 24 (4): Arabic lines never touch. Arabic letters reach far above and below the line (dots, hamza, the tail of ي and و),
+   so every Arabic heading and title gets room between its lines, whatever line height its own component set ===== */
+html[dir=rtl] body :is(h1,h2,.band__txt p,.intro__title,.nextcase b,.wgy h2,.pnd__h,.mh-big,.mh-h2,.cab__h){line-height:1.45!important}
+html[dir=rtl] body :is(h3,h4,.v-card__title,.door b,.coc b,.unit>b,.tcard>b,.acard>b,.cway b,.cpath b,.hpanel b,.feature__txt b,.chapter b,.takeaway b,.report__title,.steps b,.letter b,.fbtn b,.gallery__cap b,.lift__btn b,.udetail__head h2,.proj__body h2){line-height:1.5!important}
+html[dir=rtl] body :is(p,li,dd,.v-muted,.hero__lead){line-height:1.7}
+html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
+/* ===== Dec 24 (4): structure that only VIVIT has ===== */
+/* contact: the ways to reach us sit on an elevator call panel, each one a lift button */
+#contact .contact__aside .v-list{display:grid;gap:10px;margin-top:8px!important;padding:18px;border:0;border-radius:6px;background:linear-gradient(160deg,#3F3933,#27221E);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -32px rgba(0,0,0,.55)}
+#contact .contact__aside .v-list::before{content:"▲ ▼";justify-self:start;padding:6px 12px;border-radius:4px;background:#0c0c0c;color:var(--c-lcd-red);font:800 13px/1 var(--font-display);letter-spacing:.3em;box-shadow:inset 0 0 0 2px #2a2a2a}
+#contact .contact__aside .v-list li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(255,255,255,.05);color:var(--c-cream)}
+#contact .contact__aside .v-list li>svg{box-sizing:border-box;width:52px;height:52px;padding:14px;border-radius:50%;background:#e2dcd3;color:#1d1b19;box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),0 0 0 3px var(--brand),0 2px 4px rgba(0,0,0,.5)}
+#contact .contact__aside .v-list li>svg.wa-ic{color:#128C4B}
+#contact .contact__aside .v-list b{color:var(--c-cream);font-size:var(--fs-body)}
+#contact .contact__aside .v-list .v-muted{color:#d8ccbd!important;opacity:1}
+#contact .contact__aside .v-list .v-link{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--c-cream);text-decoration:none;font-weight:700;white-space:nowrap}
+#contact .contact__aside .v-list .v-link:hover{background:rgba(255,255,255,.24)}
+#contact .contact__aside .v-list .v-link:focus-visible{outline:3px solid var(--c-cream);outline-offset:2px}
+/* the form opens with the floor it goes to */
+#contact .form__bar{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:-8px 0 4px;padding-bottom:16px;border-bottom:1px solid var(--line);font:700 var(--fs-small)/1.4 var(--font-body);color:var(--ink-muted)}
+#contact .form__lcd{display:inline-grid;place-items:center;min-width:52px;padding:8px 10px;border-radius:4px;background:#0c0c0c;color:var(--c-lcd-red);font:800 var(--fs-h4)/1 var(--font-display);letter-spacing:.12em;box-shadow:inset 0 0 0 2px #2a2a2a}
+[data-theme=tech] #contact .form__lcd{color:var(--c-tech)}[data-theme=hospitality] #contact .form__lcd{color:var(--c-hosp-light)}
+/* hero pictures: seen through the elevator door frame, with the floor number above, in place of the usual coloured block behind the photo */
+.pnd__fig::before{display:none}
+.pnd__fig:not(.pnd__fig--pair){padding:10px;border-radius:4px;background:linear-gradient(90deg,#8e8780,#cfc8bf 45%,#a59e95);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 30px 60px -34px rgba(0,0,0,.55)}
+.pnd__fig:not(.pnd__fig--pair) img{border-radius:2px}
+.pnd__fig:not(.pnd__fig--pair)::after{position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:4px;background:#0c0c0c;color:var(--c-lcd-red);font:800 15px/1 var(--font-display);letter-spacing:.16em;box-shadow:inset 0 0 0 2px #2a2a2a,0 0 0 4px var(--paper)}
+[data-floor=marketing] .pnd__fig:not(.pnd__fig--pair)::after{content:"▲ 01"}
+[data-floor=tech] .pnd__fig:not(.pnd__fig--pair)::after{content:"▲ 02";color:var(--c-tech)}
+[data-floor=hospitality] .pnd__fig:not(.pnd__fig--pair)::after{content:"▲ 03";color:var(--c-hosp-light)}
+@media (max-width:767px){
+ #contact .contact__aside .v-list{padding:12px}
+ #contact .contact__aside .v-list li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:8px}
+ #contact .contact__aside .v-list li>svg{width:44px;height:44px;padding:11px}
+ #contact .contact__aside .v-list .v-link{padding:0 10px}
+}
+/* phone: the second hero page shows its picture under the text instead of leaving the bottom of the screen empty */
+@media (max-width:860px) and (min-height:681px){
+ .pnd__pg--2 .pnd__fig{display:block;order:3;width:min(100%,340px);margin-top:4px}
+ .pnd__pg--2 .pnd__fig img{max-height:22vh;width:100%;object-fit:cover}
+}

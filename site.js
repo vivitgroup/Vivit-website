@@ -25,6 +25,12 @@ function setLang(en){
   addEventListener('scroll',()=>{const p=scrollY>innerHeight*.6;if(p!==past){past=p;upd()}},{passive:true});
   new IntersectionObserver(es=>{formIn=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct);
  }}
+// Dec 24 (4): the contact section is an elevator call panel. WhatsApp rows carry the real WhatsApp mark, and the form opens with the floor it is sent from
+{const ct=document.getElementById('contact');
+ if(ct){const WA2=document.querySelector('.wafab svg');
+  ct.querySelectorAll('.contact__aside .v-list li').forEach(li=>{const a=li.querySelector('a[href^="https://wa.me/"]'),ic=li.querySelector(':scope>svg');if(a&&ic&&WA2){const n=WA2.cloneNode(true);n.setAttribute('class','v-ic wa-ic');ic.replaceWith(n)}});
+  const f=ct.querySelector('form#form'),fl=(document.querySelector('.v-nav .floorlcd b')||document.querySelector('.cab__lcd b'));
+  if(f&&fl){const h=document.createElement('div');h.className='form__bar';h.setAttribute('aria-hidden','true');h.innerHTML=`<b class="form__lcd" dir="ltr">${fl.textContent.trim()}</b><span data-en="Your request goes to this floor">طلبك هيوصل للدور ده</span>`;f.prepend(h)}}}
 let saved=null;try{saved=localStorage.getItem('vv-lang')}catch(e){}
 let en=has('en')||(!has('ar')&&saved==='en');setLang(en);
 document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>{en=!en;setLang(en);try{localStorage.setItem('vv-lang',en?'en':'ar')}catch(e){}}));
