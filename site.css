@@ -1706,3 +1706,6 @@ html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
 .marquee__row{display:flex!important;flex-wrap:wrap!important;width:auto!important;max-width:none!important;transform:none!important}
 .marquee__row+.marquee__row{display:none!important}
 .marquee{-webkit-mask-image:none!important;mask-image:none!important}
+/* headlines share their words evenly between lines, so no word is left alone on a line */
+:is(h1,h2,h3,.band__txt p,.intro__title){text-wrap:balance}
+:is(p,li,.pnd__lead,.hero__lead){text-wrap:pretty}
