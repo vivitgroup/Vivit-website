@@ -12,14 +12,16 @@ function setLang(en){
   const tl=document.querySelector('title[data-en]');if(tl){if(!tl.dataset.ar)tl.dataset.ar=tl.textContent;document.title=en?tl.dataset.en:tl.dataset.ar}
   document.querySelectorAll('.js-lang').forEach(b=>{b.textContent=en?'ع':'EN';b.setAttribute('aria-label',en?'اعرض الموقع بالعربي':'Switch to English')});
 }
-// Dec 24: phone-only contact bar on floor pages: WhatsApp and the meeting form one tap away (hidden on the lobby and while the form is on screen)
-{const wa=document.querySelector('a[href^="https://wa.me/"]'),ct=document.getElementById('contact');
+// Dec 24: WhatsApp is always one tap away. A round WhatsApp button (the real WhatsApp mark, Simple Icons CC0) sits in the corner of every page;
+// on phones, floor pages also get a bar with WhatsApp and the meeting form once you scroll (hidden while the form is on screen), and the round button steps aside for it.
+{const WA='<svg class="wa-ic" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+ const wa=document.querySelector('a[href^="https://wa.me/"]'),href=wa?wa.getAttribute('href'):'https://wa.me/201102036975',ct=document.getElementById('contact');
+ const fab=document.createElement('a');fab.className='wafab';fab.href=href;fab.target='_blank';fab.rel='noopener';fab.setAttribute('aria-label','كلّمنا على واتساب');fab.setAttribute('data-en-aria-label','Chat with us on WhatsApp');fab.innerHTML=WA;document.body.append(fab);
  if(wa&&ct&&!document.body.classList.contains('is-landing')){
-  const ico='<svg class="v-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h18v12H10.5L5 20.5V16H3z"/><path d="M7.5 8.5h9"/><path d="M7.5 11.5h6"/></svg>';
   const bar=document.createElement('div');bar.className='mbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','تواصل سريع');bar.setAttribute('data-en-aria-label','Quick contact');
-  bar.innerHTML=`<a class="mbar__wa" href="${wa.getAttribute('href')}" target="_blank" rel="noopener">${ico}<span data-en="WhatsApp">واتساب</span></a><a class="mbar__go" href="#contact"><span data-en="Book a meeting">احجز meeting</span></a>`;
+  bar.innerHTML=`<a class="mbar__wa" href="${href}" target="_blank" rel="noopener">${WA}<span data-en="WhatsApp">واتساب</span></a><a class="mbar__go" href="#contact"><span data-en="Book a meeting">احجز meeting</span></a>`;
   document.body.append(bar);
-  let past=false,formIn=false;const upd=()=>bar.classList.toggle('on',past&&!formIn);
+  let past=false,formIn=false;const upd=()=>{const on=past&&!formIn;bar.classList.toggle('on',on);document.documentElement.classList.toggle('mbar-on',on)};
   addEventListener('scroll',()=>{const p=scrollY>innerHeight*.6;if(p!==past){past=p;upd()}},{passive:true});
   new IntersectionObserver(es=>{formIn=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct);
  }}
