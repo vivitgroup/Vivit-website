@@ -1586,3 +1586,12 @@ html[dir=rtl] .wgy h2{line-height:1.25}
   [data-theme=hospitality] .mbar__go{background:var(--deep);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+/* process steps scroll sideways by hand: keep the page margin on the first card, no grey browser scrollbar (the red progress line shows the place) */
+.hpin.static .hpin__view{scroll-padding-inline:max(var(--gutter-desktop),calc((100vw - var(--container)) / 2 + var(--gutter-desktop)));scrollbar-width:none;padding-bottom:4px}
+.hpin.static .hpin__view::-webkit-scrollbar{display:none}
+.hpin.static .hpin__track{will-change:auto}
+/* section numbers: the old short rule no longer runs through the number */
+:is(.v-sechead,.hpin,.contact__aside,.hero__txt,.pagehead) .v-eyebrow::before{width:auto;height:auto;background:none}
+/* floor-display numbers: one size, one line */
+.mh-stats--big b{font-size:clamp(40px,4.6vw,72px)!important;line-height:1!important;justify-self:start}
+.mh-stats--big>div{align-content:start}
