@@ -1616,3 +1616,5 @@ html[dir=rtl] :is(h1,h2,.band__txt p,.intro__title,.nextcase b){line-height:1.3}
 html.intro-on .wafab,html.lb-build:not(.lb-done) .wafab{opacity:0;pointer-events:none}
 @media (max-width:767px){.wafab{width:52px;height:52px;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}html.mbar-on .wafab{opacity:0;pointer-events:none;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.wafab{transition:none}}
+/* Changa sits higher in its line box than Readex Pro, so the marker under a headline word moves up to stay behind the letters */
+:is(h1,h2) .v-mark{background:linear-gradient(transparent 52%,var(--accent) 52%,var(--accent) 80%,transparent 80%)}
