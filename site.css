@@ -1663,3 +1663,42 @@ html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
 .v-field:not(.is-error)>.v-error{display:none}
 /* the floor number plate reads left to right in both languages */
 .pnd__fig:not(.pnd__fig--pair)::after{direction:ltr;unicode-bidi:isolate}
+/* ===== Dec 24 (5): phone tidy. Headlines break by meaning, numbers line up, nothing sits on top of anything else ===== */
+/* big split headlines: whole phrases per line, not one word per line */
+.mh-big .mh-l{display:inline}
+.mh-big .mh-l::after{content:" "}
+.mh-big:has(>.mh-l:nth-child(4)) .mh-l:nth-child(2)::after,
+.mh-big:has(>.mh-l:nth-child(3):last-child) .mh-l:nth-child(1)::after{content:"\A";white-space:pre}
+.mh-story .mh-big{max-width:none}
+/* index rows (2 · 12 · 3): numbers on one line even when a label wraps */
+.xindex{align-items:start}
+/* clients: every name shows, wrapped in rows */
+.marquee{padding-inline:var(--gutter-desktop)}
+.marquee__row{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:10px 40px;padding-inline-end:0}
+@media (max-width:767px){
+ .marquee{padding-inline:var(--gutter-mobile)}
+ .marquee__row{gap:8px 24px}
+ .marquee__row span{font-size:var(--fs-h4);line-height:1.5}
+ /* numbers: four equal plates in two even columns */
+ .mh-stats--big{grid-template-columns:1fr 1fr!important;gap:0 16px;border-top-width:1.5px}
+ .mh-stats--big>div{display:grid;gap:10px;align-content:start;padding:20px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--mh-line)!important}
+ .mh-stats--big b{display:flex!important;justify-content:center;width:100%;box-sizing:border-box;font-size:clamp(34px,10vw,44px)!important}
+ /* section spacing: no tall empty bands between sections */
+ .mh-light,.mh-about,.mh-work,.mh-nums,.mh-end,.mh-navy,.mh-story{padding-block:56px}
+ .sec{padding-block:56px}
+ /* the web-project slides keep a margin from the screen edge and their picture stays inside the slide */
+ .rail--wd .rail__track{--rw:84vw;padding-inline:var(--gutter-mobile)!important;scroll-padding-inline:var(--gutter-mobile)!important;gap:20px}
+ .rail--wd .wdsite{grid-template-columns:1fr;gap:18px;min-width:0}
+ .rail--wd .wdsite__art{overflow:hidden;border-radius:8px}
+ .rail--wd .wdsite__n{font-size:44px}
+ .rail--wd .wdsite h3{font-size:30px}
+}
+/* pendulum on phones: the swinging logo stays clear of the section edge, and the two service pictures sit side by side, small */
+@media (max-width:860px){
+ .pnd__arm{height:calc(var(--h) * 2.6 - 120px)}
+ .pnd__pg--2 .pnd__fig--pair{display:none}
+}
+@media (max-width:860px) and (min-height:740px){
+ .pnd__pg--2 .pnd__fig--pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,340px)}
+ .pnd__pg--2 .pnd__fig--pair img{aspect-ratio:1;max-height:15vh;width:100%;object-fit:cover;border-radius:6px}
+}
