@@ -1713,3 +1713,8 @@ html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
 .pnd__h:has(>.mh-l:nth-child(3):last-child) .mh-l{display:inline}
 .pnd__h:has(>.mh-l:nth-child(3):last-child) .mh-l::after{content:" "}
 .pnd__h:has(>.mh-l:nth-child(3):last-child) .mh-l:nth-child(2)::after{content:"\A";white-space:pre}
+
+/* Dec 24 (6): the last stat plate kept the old zero padding, so it sat higher than the rest */
+@media (min-width:768px){
+ .mh-stats--big>div:last-child{padding-block:28px 0;padding-inline:24px 0;margin:0}
+}
