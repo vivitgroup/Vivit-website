@@ -23,7 +23,7 @@ function setLang(en){
   document.body.append(bar);
   let past=false,formIn=false;const upd=()=>{const on=past&&!formIn;bar.classList.toggle('on',on);document.documentElement.classList.toggle('mbar-on',on)};
   addEventListener('scroll',()=>{const p=scrollY>innerHeight*.6;if(p!==past){past=p;upd()}},{passive:true});
-  new IntersectionObserver(es=>{formIn=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct);
+  new IntersectionObserver(es=>{formIn=es[0].isIntersecting;upd()},{threshold:0}).observe(ct);
  }}
 // Dec 24 (4): the contact section is an elevator call panel. WhatsApp rows carry the real WhatsApp mark, and the form opens with the floor it is sent from
 {const ct=document.getElementById('contact');

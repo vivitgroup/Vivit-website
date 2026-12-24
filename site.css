@@ -1659,3 +1659,7 @@ html[dir=rtl] body :is(h1,h2) span{line-height:inherit}
  .pnd__pg--2 .pnd__fig{display:block;order:3;width:min(100%,340px);margin-top:4px}
  .pnd__pg--2 .pnd__fig img{max-height:22vh;width:100%;object-fit:cover}
 }
+/* a field's error message shows only once that field has an error (it used to show from the start) */
+.v-field:not(.is-error)>.v-error{display:none}
+/* the floor number plate reads left to right in both languages */
+.pnd__fig:not(.pnd__fig--pair)::after{direction:ltr;unicode-bidi:isolate}
