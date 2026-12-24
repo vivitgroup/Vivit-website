@@ -12,6 +12,17 @@ function setLang(en){
   const tl=document.querySelector('title[data-en]');if(tl){if(!tl.dataset.ar)tl.dataset.ar=tl.textContent;document.title=en?tl.dataset.en:tl.dataset.ar}
   document.querySelectorAll('.js-lang').forEach(b=>{b.textContent=en?'ع':'EN';b.setAttribute('aria-label',en?'اعرض الموقع بالعربي':'Switch to English')});
 }
+// Dec 24: phone-only contact bar on floor pages: WhatsApp and the meeting form one tap away (hidden on the lobby and while the form is on screen)
+{const wa=document.querySelector('a[href^="https://wa.me/"]'),ct=document.getElementById('contact');
+ if(wa&&ct&&!document.body.classList.contains('is-landing')){
+  const ico='<svg class="v-ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h18v12H10.5L5 20.5V16H3z"/><path d="M7.5 8.5h9"/><path d="M7.5 11.5h6"/></svg>';
+  const bar=document.createElement('div');bar.className='mbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','تواصل سريع');bar.setAttribute('data-en-aria-label','Quick contact');
+  bar.innerHTML=`<a class="mbar__wa" href="${wa.getAttribute('href')}" target="_blank" rel="noopener">${ico}<span data-en="WhatsApp">واتساب</span></a><a class="mbar__go" href="#contact"><span data-en="Book a meeting">احجز meeting</span></a>`;
+  document.body.append(bar);
+  let past=false,formIn=false;const upd=()=>bar.classList.toggle('on',past&&!formIn);
+  addEventListener('scroll',()=>{const p=scrollY>innerHeight*.6;if(p!==past){past=p;upd()}},{passive:true});
+  new IntersectionObserver(es=>{formIn=es[0].isIntersecting;upd()},{threshold:.15}).observe(ct);
+ }}
 let saved=null;try{saved=localStorage.getItem('vv-lang')}catch(e){}
 let en=has('en')||(!has('ar')&&saved==='en');setLang(en);
 document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>{en=!en;setLang(en);try{localStorage.setItem('vv-lang',en?'en':'ar')}catch(e){}}));
@@ -90,7 +101,7 @@ document.querySelectorAll('.gallery').forEach(g=>{const th=[...g.querySelectorAl
   const prog=document.createElement('span');prog.className='gallery__prog';prog.innerHTML='<i></i>';strip.append(prog);
   const cur=()=>th.find(x=>x.getAttribute('aria-pressed')==='true')||th[0];
   const paint=()=>{const b=cur(),en=isEn();cap.innerHTML=`<small>${name?name.textContent:''}</small><b>${en?b.dataset.enAltFull:b.dataset.alt}</b>`;strip.scrollLeft=b.offsetLeft-strip.clientWidth/2+b.offsetWidth/2};
-  const restart=()=>{g.classList.remove('play');void g.offsetWidth;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)g.classList.add('play')};
+  const restart=()=>{g.classList.remove('play');void g.offsetWidth;if(!NOFX&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.classList.add('play')};
   th.forEach(b=>b.addEventListener('click',()=>{paint();restart()}));
   prog.querySelector('i').addEventListener('animationend',()=>{const i=th.indexOf(cur());th[(i+1)%th.length].click()});
   document.querySelectorAll('.js-lang').forEach(b=>b.addEventListener('click',()=>setTimeout(paint)));
@@ -284,12 +295,12 @@ const pins=[...document.querySelectorAll('[data-hpin]')].map(sec=>({sec,st:sec.q
 pins.forEach(p=>p.view.addEventListener('scroll',()=>{if(!p.sec.classList.contains('static'))return;const max=p.view.scrollWidth-p.view.clientWidth;p.bar&&p.bar.style.setProperty('--p',max>0?Math.abs(p.view.scrollLeft)/max:0)},{passive:true}));
 const layPins=()=>pins.forEach(p=>{p.sec.classList.remove('static');p.tr.style.transform='';p.sec.style.height='';
   p.dist=Math.max(0,p.tr.scrollWidth-p.view.clientWidth);p.top=navH();
-  if(SCREEN||reduce||p.dist<20){p.sec.classList.add('static');return}
+  if(NOFX||SCREEN||reduce||p.dist<20){p.sec.classList.add('static');return}
   p.sec.style.height=(p.st.offsetHeight+p.dist)+'px'});
 const bands=[...document.querySelectorAll('.band img')];
 const tick=()=>{pins.forEach(p=>{if(p.sec.classList.contains('static'))return;const k=Math.min(1,Math.max(0,(p.top-p.sec.getBoundingClientRect().top)/p.dist));
     p.tr.style.transform=`translate3d(${(rtl()?1:-1)*k*p.dist}px,0,0)`;p.bar&&p.bar.style.setProperty('--p',k)});
-  if(!reduce&&!SCREEN)bands.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>VH)return;
+  if(!NOFX&&!reduce&&!SCREEN)bands.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>VH)return;
     const k=(r.top+r.height/2-VH/2)/VH;im.style.setProperty('--py',Math.max(-34,Math.min(34,k*-60))+'px')})};
 let busy=false;addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;tick()})}},{passive:true});
 const layout=()=>{root.style.setProperty('--navh',navH()+'px');layPins();rails.forEach(r=>r.upd());tick()};
@@ -301,7 +312,7 @@ document.querySelectorAll('.js-lang,.js-aud button').forEach(b=>b.addEventListen
 // --- showcase tabs (Tech): same height for every tab; moves on by itself on normal pages
 const shows=[...document.querySelectorAll('[data-show]')].map(sh=>{
   const tabs=[...sh.querySelectorAll('.show__tab')],pans=[...sh.querySelectorAll('.show__panel')];
-  let inView=false;const run=()=>{sh.classList.remove('play');void sh.offsetWidth;if(inView&&!reduce&&!SCREEN)sh.classList.add('play')};
+  let inView=false;const run=()=>{sh.classList.remove('play');void sh.offsetWidth;if(inView&&!NOFX&&!reduce&&!SCREEN)sh.classList.add('play')};
   const cur=()=>tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
   const pick=(i,focus)=>{tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;pans[j].hidden=!on});
     if(focus)tabs[i].focus();run();const L=tabs[i].parentElement;if(L.scrollWidth>L.clientWidth)L.scrollLeft=tabs[i].offsetLeft-L.clientWidth/2+tabs[i].offsetWidth/2};
